@@ -1,0 +1,24 @@
+# Sasank & Debapriya wedding site
+#   1. cp .env.example .env   and set a long random ADMIN_KEY
+#   2. docker compose up -d --build
+#   3. point your Cloudflare Tunnel (or reverse proxy) at http://127.0.0.1:8080
+services:
+  wedding:
+    build: ./site
+    image: sasank-debapriya-wedding:latest
+    container_name: sasank-debapriya-wedding
+    restart: unless-stopped
+    init: true
+    ports:
+      - "127.0.0.1:${PORT:-8080}:8080"     # only reachable on the server itself; the tunnel publishes it
+    environment:
+      ADMIN_KEY: ${ADMIN_KEY:?set ADMIN_KEY in .env}
+      TZ: Asia/Kolkata
+    volumes:
+      - wedding-data:/data                  # RSVPs, wishes, game scores (back this up)
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+volumes:
+  wedding-data:

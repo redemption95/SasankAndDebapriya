@@ -1,0 +1,253 @@
+{
+ "_how_to_edit": "One entry per story point, in order (not by year). Each photo can come from any year: give it \"year\" (shown on the film edge) and a caption that says something good about that moment. Add photos with tools/add-story-photo.sh, then list them (src = large, thumb = small). Remove \"draft\": true once a chapter's story is written; remove \"sample\": true stand-in photos. For Marriage, add photos as each event happens; \"event\" names it (e.g. Haldi).",
+ "chapters": [
+  {
+   "key": "met",
+   "label": "How we met",
+   "title": "How we met",
+   "draft": true,
+   "text": "Where it all began. The story of our first hello is coming soon.",
+   "photos": [
+    {
+     "src": "img/konark.webp",
+     "caption": "Sample · the day everything began",
+     "sample": true,
+     "year": 2014
+    },
+    {
+     "src": "img/puri-boats.webp",
+     "caption": "Sample · the smile that started it all",
+     "sample": true,
+     "year": 2014
+    },
+    {
+     "src": "img/puri-sunrise.webp",
+     "caption": "Sample · where it all started",
+     "sample": true,
+     "year": 2014
+    }
+   ]
+  },
+  {
+   "key": "grow",
+   "label": "Growing up",
+   "title": "Growing up together",
+   "draft": true,
+   "text": "Long conversations, small discoveries, growing up side by side. Story coming soon.",
+   "photos": [
+    {
+     "src": "img/bhubaneswar.webp",
+     "caption": "Sample · learning each other, one day at a time",
+     "sample": true,
+     "year": 2015
+    },
+    {
+     "src": "img/puri-boats.webp",
+     "caption": "Sample · growing up side by side",
+     "sample": true,
+     "year": 2016
+    },
+    {
+     "src": "img/konark.webp",
+     "caption": "Sample · always in each other’s corner",
+     "sample": true,
+     "year": 2017
+    },
+    {
+     "src": "img/puri-sunrise.webp",
+     "caption": "Sample · little wins, together",
+     "sample": true,
+     "year": 2018
+    }
+   ]
+  },
+  {
+   "key": "hard",
+   "label": "Hard times",
+   "title": "Hard times",
+   "draft": true,
+   "text": "The fights, the distance, the days that tested us. Story coming soon.",
+   "photos": [
+    {
+     "src": "img/puri-sunrise.webp",
+     "caption": "Sample · we held on, even then",
+     "sample": true,
+     "year": 2019
+    },
+    {
+     "src": "img/bhubaneswar.webp",
+     "caption": "Sample · stronger on the other side",
+     "sample": true,
+     "year": 2020
+    }
+   ]
+  },
+  {
+   "key": "love",
+   "label": "Loving",
+   "title": "Loving",
+   "draft": true,
+   "text": "Story coming soon.",
+   "photos": [
+    {
+     "src": "img/hata-ganthi.webp",
+     "caption": "Sample · the way you look at me",
+     "sample": true,
+     "year": 2016
+    },
+    {
+     "src": "img/puri-boats.webp",
+     "caption": "Sample · home is wherever you are",
+     "sample": true,
+     "year": 2021
+    },
+    {
+     "src": "img/konark.webp",
+     "caption": "Sample · still my favourite person",
+     "sample": true,
+     "year": 2023
+    }
+   ]
+  },
+  {
+   "key": "adventure",
+   "label": "Adventures",
+   "title": "Adventures",
+   "draft": true,
+   "text": "Trips, road journeys and the places we found together. Story coming soon.",
+   "photos": [
+    {
+     "src": "img/puri-boats.webp",
+     "caption": "Sample · chasing sunrises",
+     "sample": true,
+     "year": 2018
+    },
+    {
+     "src": "img/konark.webp",
+     "caption": "Sample · getting lost, on purpose",
+     "sample": true,
+     "year": 2021
+    },
+    {
+     "src": "img/bhubaneswar.webp",
+     "caption": "Sample · new places, same us",
+     "sample": true,
+     "year": 2022
+    },
+    {
+     "src": "img/puri-sunrise.webp",
+     "caption": "Sample · the long way round",
+     "sample": true,
+     "year": 2024
+    }
+   ]
+  },
+  {
+   "key": "celebrate",
+   "label": "Celebrating",
+   "title": "Celebrating",
+   "draft": true,
+   "text": "Birthdays, trips and the good days. Story coming soon.",
+   "photos": [
+    {
+     "src": "img/puri-boats.webp",
+     "caption": "Sample · every reason to celebrate",
+     "sample": true,
+     "year": 2017
+    },
+    {
+     "src": "img/puri-sunrise.webp",
+     "caption": "Sample · birthdays, always together",
+     "sample": true,
+     "year": 2019
+    },
+    {
+     "src": "img/bhubaneswar.webp",
+     "caption": "Sample · laughing till it hurts",
+     "sample": true,
+     "year": 2022
+    },
+    {
+     "src": "img/konark.webp",
+     "caption": "Sample · our people, our joy",
+     "sample": true,
+     "year": 2024
+    },
+    {
+     "src": "img/hata-ganthi.webp",
+     "caption": "Sample · the best kind of noise",
+     "sample": true,
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "key": "holding",
+   "label": "Holding on",
+   "title": "Still holding on to each other",
+   "draft": true,
+   "text": "Story coming soon.",
+   "photos": [
+    {
+     "src": "img/konark.webp",
+     "caption": "Sample · twelve years and still holding on",
+     "sample": true,
+     "year": 2023
+    },
+    {
+     "src": "img/puri-sunrise.webp",
+     "caption": "Sample · through everything, together",
+     "sample": true,
+     "year": 2025
+    }
+   ]
+  },
+  {
+   "key": "engage",
+   "label": "Engagement",
+   "title": "Engagement",
+   "sub": "Beginning of forever",
+   "when": "29 Nov 2026",
+   "text": "Our families made it official with the Nirbandha.",
+   "photos": [
+    {
+     "src": "img/hata-ganthi.webp",
+     "caption": "Sample · replace with Nirbandha photos",
+     "sample": true
+    }
+   ]
+  },
+  {
+   "key": "prewed",
+   "label": "Pre-wedding",
+   "title": "Pre-wedding moments",
+   "sub": "Counting down together",
+   "upcoming": true,
+   "text": "The pre-wedding shoot, the shopping, the planning and all the little moments before the big day. Photos coming soon.",
+   "placeholders": [
+    "Pre-wedding shoot",
+    "Getting ready",
+    "Planning together",
+    "Countdown"
+   ],
+   "photos": []
+  },
+  {
+   "key": "marriage",
+   "label": "Marriage",
+   "title": "Marriage",
+   "sub": "Photos appear as they happen",
+   "when": "28 – 31 Jan 2027",
+   "upcoming": true,
+   "text": "Haldi, Sangeet, the Hata Ganthi by the sea and the reception. We'll add the photos here as each moment happens.",
+   "placeholders": [
+    "Haldi",
+    "Mehendi & Sangeet",
+    "Baranugaman",
+    "Hata Ganthi",
+    "Reception"
+   ],
+   "photos": []
+  }
+ ]
+}

@@ -1,0 +1,652 @@
+{
+ "_how_to_edit": "'curated' is the real game: 8 mixed questions, asked in random order. While any of them has \"answer\": null, the game falls back to the 'live' bank. 'answer' is the index (0-based) of the right option; 'note' shows after the game. No restart needed.",
+ "per_game": 10,
+ "seconds": 20,
+ "live": [
+  {
+   "id": "w1",
+   "cat": "Our wedding",
+   "q": "On which date do Sasank & Debapriya get married?",
+   "options": [
+    "28 January 2027",
+    "29 January 2027",
+    "31 January 2027",
+    "1 February 2027"
+   ],
+   "answer": 1,
+   "note": "Friday, 29 January 2027, by the sea in Puri."
+  },
+  {
+   "id": "w2",
+   "cat": "Our wedding",
+   "q": "Where is the wedding venue?",
+   "options": [
+    "RC Convention, Bhubaneswar",
+    "Hotel Golden Palace Rivera, Puri",
+    "Konark Sun Temple",
+    "A beach resort in Gopalpur"
+   ],
+   "answer": 1,
+   "note": "Hotel Golden Palace Rivera, Marine Drive Road, Puri."
+  },
+  {
+   "id": "w3",
+   "cat": "Our wedding",
+   "q": "In which city is the reception?",
+   "options": [
+    "Puri",
+    "Cuttack",
+    "Bhubaneswar",
+    "Konark"
+   ],
+   "answer": 2,
+   "note": "Sunday 31 January, 7:30 PM at RC Convention, Bhubaneswar."
+  },
+  {
+   "id": "w4",
+   "cat": "Our wedding",
+   "q": "What time is the Marriage & Panigrahan on 29 January?",
+   "options": [
+    "11 AM",
+    "2 PM",
+    "4 PM",
+    "7 PM"
+   ],
+   "answer": 2,
+   "note": "4 PM, right after the Baranugaman at 2 PM."
+  },
+  {
+   "id": "w5",
+   "cat": "Our wedding",
+   "q": "Which ceremony starts the wedding day at 2 PM?",
+   "options": [
+    "Baranugaman",
+    "Reception",
+    "Haldi",
+    "Chauthi"
+   ],
+   "answer": 0,
+   "note": "Baranugaman: the groom's procession arrives."
+  },
+  {
+   "id": "w6",
+   "cat": "Our wedding",
+   "q": "When was the Nirbandha (engagement)?",
+   "options": [
+    "29 November 2026",
+    "1 January 2027",
+    "14 February 2026",
+    "29 January 2027"
+   ],
+   "answer": 0,
+   "note": "The families made it official on 29 November 2026."
+  },
+  {
+   "id": "w7",
+   "cat": "Our wedding",
+   "q": "How many years have Sasank & Debapriya been together?",
+   "options": [
+    "5",
+    "8",
+    "10",
+    "12"
+   ],
+   "answer": 3,
+   "note": "Twelve years, one story."
+  },
+  {
+   "id": "w8",
+   "cat": "Our wedding",
+   "q": "What happens at 8:30 PM on 28 January?",
+   "options": [
+    "The reception",
+    "Pool party, DJ & dinner",
+    "Hata Ganthi",
+    "The Haldi"
+   ],
+   "answer": 1,
+   "note": "Dance by the pool, then dinner under the stars."
+  },
+  {
+   "id": "w9",
+   "cat": "Our wedding",
+   "q": "What time does the Haldi start on 28 January?",
+   "options": [
+    "9 AM",
+    "11 AM",
+    "3 PM",
+    "6 PM"
+   ],
+   "answer": 1,
+   "note": "11 AM onwards. Wear something yellow!"
+  },
+  {
+   "id": "w10",
+   "cat": "Our wedding",
+   "q": "What is arranged for full-vegetarian guests?",
+   "options": [
+    "Mahaprasad",
+    "Pizza",
+    "Room service only",
+    "Nothing special"
+   ],
+   "answer": 0,
+   "note": "Mahaprasad is arranged, and every food preference is taken care of."
+  },
+  {
+   "id": "r1",
+   "cat": "Odia rituals",
+   "q": "In Hata Ganthi, what is tied with a sacred thread?",
+   "options": [
+    "The couple's hands",
+    "Their garlands",
+    "A coconut",
+    "The mandap pillars"
+   ],
+   "answer": 0,
+   "note": "The bride's and groom's hands are tied together."
+  },
+  {
+   "id": "r2",
+   "cat": "Odia rituals",
+   "q": "Hata Ganthi is also known as…",
+   "options": [
+    "Saptapadi",
+    "Panigrahan",
+    "Mangana",
+    "Nirbandha"
+   ],
+   "answer": 1,
+   "note": "Panigrahan: taking the hand."
+  },
+  {
+   "id": "r3",
+   "cat": "Odia rituals",
+   "q": "How many steps does the couple take in Saptapadi?",
+   "options": [
+    "3",
+    "5",
+    "7",
+    "9"
+   ],
+   "answer": 2,
+   "note": "Seven steps, seven promises."
+  },
+  {
+   "id": "r4",
+   "cat": "Odia rituals",
+   "q": "What is offered to the sacred fire in Khai Pora?",
+   "options": [
+    "Ghee only",
+    "Puffed rice",
+    "Flowers",
+    "Sweets"
+   ],
+   "answer": 1,
+   "note": "Khai (puffed rice) is a sign of plenty."
+  },
+  {
+   "id": "r5",
+   "cat": "Odia rituals",
+   "q": "Who gives the bride's hand to the groom in Kanyadana?",
+   "options": [
+    "The bride's father",
+    "The priest",
+    "The groom's mother",
+    "The bride's brother"
+   ],
+   "answer": 0,
+   "note": "The father places her hand in the groom's."
+  },
+  {
+   "id": "r6",
+   "cat": "Odia rituals",
+   "q": "What is applied to the bride in Mangana?",
+   "options": [
+    "Sandalwood",
+    "Turmeric paste",
+    "Henna",
+    "Rose water"
+   ],
+   "answer": 1,
+   "note": "Turmeric paste, a day before the wedding."
+  },
+  {
+   "id": "r7",
+   "cat": "Odia rituals",
+   "q": "What is Nirbandha?",
+   "options": [
+    "The engagement",
+    "The reception",
+    "The bride's farewell",
+    "A temple visit"
+   ],
+   "answer": 0,
+   "note": "The families formally fix the match."
+  },
+  {
+   "id": "r8",
+   "cat": "Odia rituals",
+   "q": "Chauthi is held on which day after the wedding?",
+   "options": [
+    "Second",
+    "Third",
+    "Fourth",
+    "Seventh"
+   ],
+   "answer": 2,
+   "note": "Chauthi means 'fourth'."
+  },
+  {
+   "id": "r9",
+   "cat": "Odia rituals",
+   "q": "What is offered at the Goddess's temple in Diya Mangula?",
+   "options": [
+    "The bride's bangles, sindoor and saree",
+    "The groom's turban",
+    "A garland",
+    "Fruits only"
+   ],
+   "answer": 0,
+   "note": "Offered for the bride's blessings."
+  },
+  {
+   "id": "p1",
+   "cat": "Puri & Odisha",
+   "q": "Which deity is worshipped at the famous temple in Puri?",
+   "options": [
+    "Lord Jagannath",
+    "Lord Lingaraj",
+    "Goddess Durga",
+    "Lord Konark"
+   ],
+   "answer": 0,
+   "note": "Jai Jagannath!"
+  },
+  {
+   "id": "p2",
+   "cat": "Puri & Odisha",
+   "q": "Which festival sees giant chariots pulled through Puri?",
+   "options": [
+    "Durga Puja",
+    "Rath Yatra",
+    "Diwali",
+    "Holi"
+   ],
+   "answer": 1,
+   "note": "The Rath Yatra of Lord Jagannath."
+  },
+  {
+   "id": "p3",
+   "cat": "Puri & Odisha",
+   "q": "The famous Sun Temple near Puri is at…",
+   "options": [
+    "Konark",
+    "Cuttack",
+    "Chilika",
+    "Gopalpur"
+   ],
+   "answer": 0,
+   "note": "Konark, a UNESCO World Heritage Site."
+  },
+  {
+   "id": "p4",
+   "cat": "Puri & Odisha",
+   "q": "Bhubaneswar is popularly called the…",
+   "options": [
+    "Silver City",
+    "Temple City",
+    "Steel City",
+    "City of Lakes"
+   ],
+   "answer": 1,
+   "note": "The Temple City of India."
+  },
+  {
+   "id": "p5",
+   "cat": "Puri & Odisha",
+   "q": "Chilika, near Puri, is India's largest…",
+   "options": [
+    "Brackish-water lagoon",
+    "Waterfall",
+    "Desert",
+    "Hill station"
+   ],
+   "answer": 0,
+   "note": "Home to the Irrawaddy dolphins."
+  },
+  {
+   "id": "p6",
+   "cat": "Puri & Odisha",
+   "q": "Mahaprasad is the sacred food offered at…",
+   "options": [
+    "Lingaraj Temple",
+    "Jagannath Temple, Puri",
+    "Konark Sun Temple",
+    "Every Odia home"
+   ],
+   "answer": 1,
+   "note": "Cooked in the temple kitchen and shared by all."
+  },
+  {
+   "id": "p7",
+   "cat": "Puri & Odisha",
+   "q": "Which sea washes the beaches of Puri?",
+   "options": [
+    "Arabian Sea",
+    "Bay of Bengal",
+    "Andaman Sea",
+    "Indian Ocean"
+   ],
+   "answer": 1,
+   "note": "Our wedding is by the Bay of Bengal."
+  },
+  {
+   "id": "p8",
+   "cat": "Puri & Odisha",
+   "q": "Which sweet has a GI tag as 'Odisha Rasagola'?",
+   "options": [
+    "Rasagola",
+    "Chhena Poda",
+    "Khaja",
+    "Arisa Pitha"
+   ],
+   "answer": 0,
+   "note": "Odisha Rasagola received its GI tag in 2019."
+  }
+ ],
+ "pending": [
+  {
+   "id": "c1",
+   "cat": "The couple",
+   "q": "Where did Sasank & Debapriya first meet?",
+   "options": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ],
+   "answer": null
+  },
+  {
+   "id": "c2",
+   "cat": "The couple",
+   "q": "Who said 'I love you' first?",
+   "options": [
+    "Sasank",
+    "Debapriya"
+   ],
+   "answer": null
+  },
+  {
+   "id": "c3",
+   "cat": "The couple",
+   "q": "Who is more likely to be late?",
+   "options": [
+    "Sasank",
+    "Debapriya"
+   ],
+   "answer": null
+  },
+  {
+   "id": "c4",
+   "cat": "The couple",
+   "q": "What was their first trip together?",
+   "options": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ],
+   "answer": null
+  },
+  {
+   "id": "c5",
+   "cat": "The couple",
+   "q": "What is Sasank's favourite food?",
+   "options": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ],
+   "answer": null
+  },
+  {
+   "id": "c6",
+   "cat": "The couple",
+   "q": "What is Debapriya's favourite place?",
+   "options": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ],
+   "answer": null
+  },
+  {
+   "id": "c7",
+   "cat": "The couple",
+   "q": "Who is the better cook?",
+   "options": [
+    "Sasank",
+    "Debapriya"
+   ],
+   "answer": null
+  },
+  {
+   "id": "c8",
+   "cat": "The couple",
+   "q": "Who apologises first after a fight?",
+   "options": [
+    "Sasank",
+    "Debapriya"
+   ],
+   "answer": null
+  },
+  {
+   "id": "c9",
+   "cat": "The couple",
+   "q": "What is their favourite movie or song together?",
+   "options": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ],
+   "answer": null
+  },
+  {
+   "id": "c10",
+   "cat": "The couple",
+   "q": "Where did they go on their first date?",
+   "options": [
+    "?",
+    "?",
+    "?",
+    "?"
+   ],
+   "answer": null
+  }
+ ],
+ "curated": [
+  {
+   "id": "q1",
+   "cat": "The couple",
+   "q": "Where did Sasank & Debapriya first meet?",
+   "options": [
+    "Bhubaneswar",
+    "Rourkela",
+    "Bangalore"
+   ],
+   "answer": 1,
+   "note": "We met at NIT Rourkela’s techfest, during a drone show by Sasank."
+  },
+  {
+   "id": "q2",
+   "cat": "The couple",
+   "q": "How many years have Sasank & Debapriya been together?",
+   "options": [
+    "5 years",
+    "10 years",
+    "15 years"
+   ],
+   "answer": 1,
+   "note": "Ten years together, and forever to go."
+  },
+  {
+   "id": "q3",
+   "cat": "The couple",
+   "q": "Who said “I love you” first?",
+   "options": [
+    "Debapriya",
+    "Sasank"
+   ],
+   "answer": 1,
+   "note": "Sasank said it first."
+  },
+  {
+   "id": "q4",
+   "cat": "Odia rituals",
+   "q": "In Hata Ganthi, what is tied with a sacred thread?",
+   "options": [
+    "Their garlands",
+    "A coconut",
+    "The couple’s hands",
+    "The mandap pillars"
+   ],
+   "answer": 2,
+   "note": "The bride’s and groom’s hands are tied together, and two families become one."
+  },
+  {
+   "id": "q5",
+   "cat": "The couple",
+   "q": "What was their first trip together?",
+   "options": [
+    "Manali",
+    "Darjeeling",
+    "Goa"
+   ],
+   "answer": 2,
+   "note": "Our first trip together was to Goa."
+  },
+  {
+   "id": "q6",
+   "cat": "The couple",
+   "q": "Who is the better cook?",
+   "options": [
+    "Sasank",
+    "Debapriya"
+   ],
+   "answer": 1,
+   "note": "Debapriya, but when it’s non-veg, Sasank takes over the kitchen!"
+  },
+  {
+   "id": "q7",
+   "cat": "The couple",
+   "q": "Who is more likely to be late?",
+   "options": [
+    "Sasank",
+    "Debapriya"
+   ],
+   "answer": 1,
+   "note": "Debapriya, but always worth the wait."
+  },
+  {
+   "id": "q8",
+   "cat": "The couple",
+   "q": "Who apologises first after a fight?",
+   "options": [
+    "Debapriya",
+    "Sasank"
+   ],
+   "answer": 0,
+   "note": "Debapriya makes peace first."
+  },
+  {
+   "id": "q9",
+   "cat": "The couple",
+   "q": "At the techfest where they met, what was Sasank presenting?",
+   "options": [
+    "A robotics demo",
+    "A drone show",
+    "A dance performance",
+    "A band"
+   ],
+   "answer": 1,
+   "note": "A drone show at NIT Rourkela’s techfest. That’s where it all began."
+  },
+  {
+   "id": "q10",
+   "cat": "Our wedding",
+   "q": "On which date do Sasank & Debapriya get married?",
+   "options": [
+    "28 January 2027",
+    "31 January 2027",
+    "29 January 2027"
+   ],
+   "answer": 2,
+   "note": "Friday, 29 January 2027, by the sea in Puri."
+  },
+  {
+   "id": "q11",
+   "cat": "Our wedding",
+   "q": "In which city is the reception?",
+   "options": [
+    "Bhubaneswar",
+    "Puri",
+    "Cuttack"
+   ],
+   "answer": 0,
+   "note": "Sunday 31 January, 7:30 PM at RC Convention, Bhubaneswar."
+  },
+  {
+   "id": "q12",
+   "cat": "Our wedding",
+   "q": "When was the engagement (Nirbandha)?",
+   "options": [
+    "1 January 2027",
+    "14 February 2026",
+    "29 November 2026"
+   ],
+   "answer": 2,
+   "note": "Our families made it official on 29 November 2026."
+  },
+  {
+   "id": "q13",
+   "cat": "Odia rituals",
+   "q": "How many steps does the couple take around the sacred fire in Saptapadi?",
+   "options": [
+    "5",
+    "7",
+    "9"
+   ],
+   "answer": 1,
+   "note": "Seven steps, seven promises."
+  },
+  {
+   "id": "q14",
+   "cat": "Puri & Odisha",
+   "q": "Which deity is worshipped at the famous temple in Puri?",
+   "options": [
+    "Lord Lingaraj",
+    "Goddess Durga",
+    "Lord Jagannath"
+   ],
+   "answer": 2,
+   "note": "Jai Jagannath!"
+  },
+  {
+   "id": "q15",
+   "cat": "Our wedding",
+   "q": "What happens at 8:30 PM on 28 January?",
+   "options": [
+    "The reception",
+    "Pool party, DJ & dinner",
+    "The Haldi"
+   ],
+   "answer": 1,
+   "note": "Dance by the pool, then dinner under the stars."
+  }
+ ]
+}

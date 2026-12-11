@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sasank weds Debapriya</title>
+<meta name="claude:search" content="A modern Odia wedding website in sindoor red, maroon and marigold gold on ivory. Carved temple doors open onto a sunrise behind the Konark temple; a folded invitation opens with a date to scratch; a Konark sundial turns to each ceremony's time as you scroll; a route draws itself from Bhubaneswar to Puri; and wishes float away as lit paper boats. Also known as a wedding microsite or e-invite.">
+<meta name="description" content="Ayushman Sasank with Ayushmati Debapriya · Friday 29 January 2027 · Puri">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Oriya:wght@600;700&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="locked">
+
+<div class="gate" id="gate">
+  <div class="gate-box">
+    <div class="glow" aria-hidden="true"></div>
+    <svg class="door l" id="door-l" viewBox="0 0 105 484" aria-hidden="true"></svg>
+    <svg class="door r" id="door-r" viewBox="0 0 105 484" aria-hidden="true"></svg>
+    <svg class="wall" id="wall" viewBox="0 0 400 800" aria-hidden="true"></svg>
+    <button class="knock" id="open" type="button" aria-label="Tap to open the invitation"><span class="ring"></span><span class="tap">Tap to open</span></button>
+    <div class="gate-names"><span>The wedding of</span><b>Sasank &amp; Debapriya</b></div>
+  </div>
+</div>
+
+<canvas class="petals" id="petals" aria-hidden="true"></canvas>
+<button class="music" id="music" type="button" aria-label="Play music" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg></button>
+<audio id="bgm" src="music/wedding.mp3" loop preload="none"></audio>
+
+<header class="top">
+  <nav class="nav wrap" aria-label="Sections">
+    <a class="mark" href="#home" aria-label="Home">S<i>&amp;</i>D</a>
+    <div class="links">
+      <a href="#invite">Invitation</a><a href="#couple">Couple</a><a href="#story">Story</a><a href="#events">Ceremonies</a><a href="#venues">Venues</a><a href="#wishes">Wishes</a>
+    </div>
+    <a class="pill" href="#rsvp">RSVP</a>
+  </nav>
+</header>
+
+<main>
+<!-- 1 · Sunrise over Konark -->
+<section class="hero" id="home" aria-labelledby="h-title">
+  <svg class="sunrise" id="sunrise" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg>
+  <div class="hero-in wrap">
+    <p class="invoc">‖ Omm Shree Shree Prajapataye Namah ‖</p>
+    <p class="hello"><span>Hi <span id="guest">there</span>, you're invited</span> <span class="odia" lang="or">ଶୁଭ ବିବାହ</span></p>
+    <h1 id="h-title"><span>Sasank</span><em>&amp;</em><span>Debapriya</span></h1>
+    <p class="sub">Friday, 29 January 2027 · Puri, by the sea</p>
+    <div class="digits" aria-label="Countdown to the wedding"><span><b id="cd-d">0</b>days</span><i></i><span><b id="cd-h">00</b>hours</span><i></i><span><b id="cd-m">00</b>minutes</span><i></i><span><b id="cd-s">00</b>seconds</span></div>
+    <p class="actions"><a class="btn" href="#rsvp">RSVP now</a><a class="btn ghost" href="#invite">Open the invitation</a></p>
+  </div>
+</section>
+
+<!-- 2 · The folded invitation card -->
+<section class="band blush" id="invite" aria-labelledby="in-h">
+  <div class="wrap">
+    <div class="head"><p class="script">A note from our families</p><h2 id="in-h">The invitation</h2></div>
+    <div class="fold" id="fold">
+      <div class="inside">
+        <div class="pane">
+          <svg class="crest" viewBox="-120 -120 240 240" aria-hidden="true"><use href="#chakra-red"/></svg>
+          <p class="shloka" lang="sa">मङ्गलम् भगवान विष्णुः मङ्गलम् गरुडध्वजः ।<br>मङ्गलम् पुण्डरीकाक्षः मङ्गलाय तनो हरिः ॥</p>
+          <p class="lead">We solicit your gracious presence with family on the auspicious occasion of the <b>Marriage Ceremony</b> of our beloved son</p>
+          <p class="couple"><small>Ayushman</small><span>Sasank</span><small>with Ayushmati</small><span>Debapriya</span></p>
+          <p class="lead small-lead">Younger daughter of Smt. Sanghamitra Panigrahi &amp; Sri Chandra Shekhar Panigrahi, of Rath Road, Old Town, Bhubaneswar</p>
+        </div>
+        <div class="pane">
+          <p class="script">Save the date</p>
+          <div class="scratch" id="scratch">
+            <div class="date-under"><span>Friday</span><b>29</b><span>January 2027</span><em>Puri, by the sea</em></div>
+            <canvas id="scratch-c" aria-label="Scratch to reveal the date"></canvas>
+          </div>
+          <p class="actions center"><button class="link" type="button" id="reveal">Just show me</button><a class="link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Sasank+%26+Debapriya+%C2%B7+Wedding&amp;dates=20270129T083000Z/20270129T163000Z&amp;location=Hotel+Golden+Palace+Rivera,+Marine+Drive+Road,+Puri&amp;details=Baranugaman+2:00+PM,+Marriage+%26+Panigrahan+4:00+PM,+Dinner+7:00+PM">Add to calendar</a></p>
+          <p class="sign">Kindly grace the occasion &amp; bless the newlyweds.<br>Awaiting you, <b>Smt. Sagarika Panda &amp; Sri Golak Behari Panda</b></p>
+        </div>
+      </div>
+      <button class="cover" id="cover" type="button" aria-label="Open the invitation card">
+        <span class="cover-face">
+          <svg viewBox="-120 -120 240 240" aria-hidden="true"><use href="#chakra-gold"/></svg>
+          <span class="c-mono">S<i>&amp;</i>D</span>
+          <span class="c-line">You are invited</span>
+          <span class="c-tap">Tap to open</span>
+        </span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · The couple -->
+<section class="band" id="couple" aria-labelledby="cp-h">
+  <div class="wrap">
+    <div class="head"><p class="script">With the blessings of our elders</p><h2 id="cp-h">The couple</h2></div>
+    <div class="pair">
+      <figure class="frame reveal"><div class="frame-in tilt"><span class="mono">S</span><svg viewBox="-120 -120 240 240" aria-hidden="true"><use href="#chakra-red"/></svg></div><figcaption><i>The groom</i><b>Sasank Panda</b><small>Son of Smt. Sagarika Panda &amp; Sri Golak Behari Panda</small></figcaption></figure>
+      <div class="knot reveal" aria-hidden="true"><svg viewBox="0 0 120 60"><path d="M6 30 C30 4 50 4 60 30 C70 56 90 56 114 30 M6 30 C30 56 50 56 60 30 C70 4 90 4 114 30" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><span>&amp;</span></div>
+      <figure class="frame reveal"><div class="frame-in tilt"><span class="mono">D</span><svg viewBox="-120 -120 240 240" aria-hidden="true"><use href="#chakra-red"/></svg></div><figcaption><i>The bride</i><b>Debapriya Panigrahi</b><small>Daughter of Smt. Sanghamitra Panigrahi &amp; Sri Chandra Shekhar Panigrahi</small></figcaption></figure>
+    </div>
+    <p class="sample center">Portrait frames are ready for your photos.</p>
+  </div>
+</section>
+
+<!-- 4 · Story cards -->
+<section class="band blush" id="story" aria-labelledby="st-h">
+  <div class="wrap story-grid">
+    <div class="reveal">
+      <p class="script">Once upon a time</p>
+      <h2 id="st-h">Our love story</h2>
+      <p class="lede">Tap the right side for the next chapter, the left side to go back.</p>
+      <p class="sample">Sample chapters: Sasank and Debapriya will write the real ones.</p>
+    </div>
+    <div class="stories reveal" id="stories">
+      <div class="bars" id="bars"></div>
+      <article class="st-card" id="st-card" aria-live="polite"></article>
+      <button class="tap l" type="button" id="st-prev" aria-label="Previous chapter"></button>
+      <button class="tap r" type="button" id="st-next" aria-label="Next chapter"></button>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Ceremonies on the Konark sundial -->
+<section class="band" id="events" aria-labelledby="ev-h">
+  <div class="wrap">
+    <div class="head"><p class="script">Three days of celebration</p><h2 id="ev-h">The ceremonies</h2><p class="lede center-lede">The wheels of Konark are sundials. Scroll, and ours turns to the time of each ceremony.</p></div>
+    <div class="sundial">
+      <div class="dial-col">
+        <div class="dial-stick">
+          <div class="dayline" id="dayline"><span data-d="28">Thu 28</span><span data-d="29">Fri 29</span><span data-d="31">Sun 31</span></div>
+          <div class="dial"><svg id="dial" viewBox="-150 -150 300 300" role="img" aria-label="Konark sundial pointing at the selected ceremony's time"></svg></div>
+          <p class="dial-cap"><b id="dc-time">2:00 PM</b><span id="dc-name">Baranugaman</span></p>
+        </div>
+      </div>
+      <ol class="rites" id="rites"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · The route from Bhubaneswar to Puri -->
+<section class="band blush" id="venues" aria-labelledby="ve-h">
+  <div class="wrap">
+    <div class="head"><p class="script">Where hearts unite</p><h2 id="ve-h">From Bhubaneswar to the sea</h2></div>
+    <div class="route-map reveal"><svg id="route" viewBox="0 0 1000 380" role="img" aria-label="Route from Bhubaneswar to Puri, about 60 km"></svg></div>
+    <div class="venues" id="venues-list"></div>
+    <div class="good">
+      <p><b>What to wear</b>Festive Indian. Beach-friendly shoes for Puri.</p>
+      <p><b>Weather</b>Warm afternoons and cool sea-breeze evenings. Bring a light shawl.</p>
+      <p><b>Getting there</b>Fly into Biju Patnaik International, Bhubaneswar. Puri also has its own railway station.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Gallery -->
+<section class="band" id="gallery" aria-labelledby="ga-h">
+  <div class="wrap">
+    <div class="head"><p class="script">Moments to treasure</p><h2 id="ga-h">Gallery</h2></div>
+    <div class="flow" id="flow" tabindex="0" aria-roledescription="carousel" aria-label="Gallery"></div>
+    <div class="flow-nav"><button type="button" id="f-prev" aria-label="Previous">‹</button><span id="f-cap"></span><button type="button" id="f-next" aria-label="Next">›</button></div>
+    <p class="sample center">Postcards from Odisha for now; your photos go here after the shoot.</p>
+  </div>
+</section>
+
+<!-- 8 · Games -->
+<section class="band blush" id="games" aria-labelledby="gm-h">
+  <div class="wrap">
+    <div class="head"><p class="script">While you wait</p><h2 id="gm-h">Games</h2></div>
+    <div class="games">
+      <article class="panel">
+        <h3>How well do you know us?</h3>
+        <div class="teams" role="group" aria-label="Pick your side">
+          <button type="button" data-team="panda" class="team">Team Panda<small>Sasank's side</small></button>
+          <button type="button" data-team="panigrahi" class="team">Team Panigrahi<small>Debapriya's side</small></button>
+        </div>
+        <div id="quiz"></div>
+        <div class="score" id="score"></div>
+        <p class="sample">Sample questions and scores.</p>
+      </article>
+      <article class="panel">
+        <h3>Who gave the world the rasagola?</h3>
+        <div id="poll"></div>
+        <p class="fact">Both have a claim: Banglar Rasogolla got its GI tag in 2017, Odisha Rasagola in 2019.</p>
+      </article>
+      <article class="panel">
+        <h3>Draw a jhoti</h3>
+        <p class="small">Every stroke mirrors itself eight ways, like the rice-paste art on an Odia doorstep.</p>
+        <div class="floor"><canvas id="doodle" aria-label="Drawing area"></canvas></div>
+        <p class="tools"><button type="button" id="d-undo">Undo</button><button type="button" id="d-clear">Clear</button><button type="button" id="d-demo">Surprise me</button></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · RSVP -->
+<section class="band" id="rsvp" aria-labelledby="rs-h">
+  <div class="wrap rsvp-grid">
+    <div>
+      <p class="script">Kindly respond</p>
+      <h2 id="rs-h">Will you join us?</h2>
+      <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+      <div class="step" id="step"></div>
+    </div>
+    <div class="pass-box">
+      <article class="pass" aria-live="polite">
+        <div class="pass-top"><span class="mark">S<i>&amp;</i>D</span><span class="odia" lang="or">ଶୁଭ ବିବାହ</span></div>
+        <p class="pass-name" id="tk-name">Your name</p>
+        <dl>
+          <div><dt>Reply</dt><dd id="tk-yn">–</dd></div>
+          <div><dt>Guests</dt><dd id="tk-count">–</dd></div>
+          <div><dt>Days</dt><dd id="tk-days">–</dd></div>
+        </dl>
+        <div class="pass-foot"><svg viewBox="-120 -120 240 240" aria-hidden="true"><use href="#chakra-red"/></svg><p>Hotel Golden Palace Rivera, Puri<br>Fri 29 Jan 2027 · from 2:00 PM</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · Wishes float as boitas -->
+<section class="river-band" id="wishes" aria-labelledby="wi-h">
+  <div class="wrap river-head">
+    <div>
+      <p class="script">Float a wish</p>
+      <h2 id="wi-h">Wishes on the water</h2>
+      <p class="lede">On Boita Bandana, Odias float little lit boats for those they love. Write a wish and send yours sailing; tap any boat to read it.</p>
+    </div>
+    <form id="wish-form" class="wish-form">
+      <label for="w-text" class="vh">Your wish</label><textarea id="w-text" maxlength="140" rows="2" placeholder="May every sunrise in Puri find you laughing"></textarea>
+      <label for="w-name" class="vh">Your name</label><input id="w-name" maxlength="40" placeholder="Your name" autocomplete="name">
+      <button class="btn" type="submit">Float my wish</button>
+    </form>
+  </div>
+  <div class="river" id="river" aria-label="Wishes floating on the water"></div>
+  <div class="wrap"><div class="wish-read" id="wish-read" aria-live="polite"></div><p class="sample">The first wishes are samples. On the live site, every guest's boat is saved on our server.</p></div>
+</section>
+
+<!-- 11 · Contact -->
+<section class="band finale" id="contact" aria-labelledby="co-h">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <p class="script">We await your gracious presence</p>
+      <h2 id="co-h">Sasank &amp; Debapriya</h2>
+      <p class="fin-date">Friday · 29 January 2027 · Puri</p>
+      <button class="tag" type="button" id="tag">#SasankWedsDebapriya <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    </div>
+    <div class="contact reveal">
+      <p class="k">For any assistance</p>
+      <p class="hosts">Smt. Sagarika Panda &amp; Sri Golak Behari Panda</p>
+      <p class="addr">A-401, Versa Rivera Apartment, Gadasrirampur, Bhubaneswar</p>
+      <div class="phones">
+        <div><b>+91 87637 01119</b><span><a class="btn small" href="tel:+918763701119">Call</a><a class="btn small ghost" href="https://wa.me/918763701119">WhatsApp</a></span></div>
+        <div><b>+91 94374 11357</b><span><a class="btn small" href="tel:+919437411357">Call</a><a class="btn small ghost" href="https://wa.me/919437411357">WhatsApp</a></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap"><span class="mark">S<i>&amp;</i>D</span><span>With best compliments from the Panda family, friends &amp; relatives.</span><a href="#home">Back to top</a></div></footer>
+
+<div class="toast" id="toast" role="status"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="chakra-red"></g><g id="chakra-gold"></g></defs></svg>
+
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

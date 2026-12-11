@@ -1,0 +1,10 @@
+# guest data and secrets never go into git
+site/data/
+.env
+site/.env
+*.env.local
+
+# dependencies and OS clutter
+node_modules/
+.DS_Store
+*.tmp
