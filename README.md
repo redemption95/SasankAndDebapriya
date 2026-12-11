@@ -16,12 +16,12 @@ On the server:
 ```sh
 git clone git@github.com:redemption95/SasankAndDebapriya.git wedding && cd wedding
 cp .env.example .env                       # set a long random ADMIN_KEY (e.g. openssl rand -hex 32)
-docker compose up -d --build               # builds ./site and starts on 127.0.0.1:8080
+docker compose up -d --build               # builds ./site and starts on 127.0.0.1:3003
 docker compose logs -f                     # watch it start
-curl -s http://127.0.0.1:8080/healthz      # {"ok":true}
+curl -s http://127.0.0.1:3003/healthz      # {"ok":true}
 ```
 
-Then point the Cloudflare Tunnel for `sasankdebapriya.lyfai.me` at `http://127.0.0.1:8080`.
+Then add the nginx block in `deploy/nginx-sasankdebapriya.conf` (proxies `sasankdebapriya.lyfai.me` → `127.0.0.1:3003`), reload nginx, and route the hostname in cloudflared like the other lyfai.me sites.
 
 - **Update:** `git pull && docker compose up -d --build`
 - **Admin:** `https://sasankdebapriya.lyfai.me/admin` (log in with `ADMIN_KEY`)

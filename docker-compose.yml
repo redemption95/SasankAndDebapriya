@@ -1,7 +1,7 @@
 # Sasank & Debapriya wedding site
 #   1. cp .env.example .env   and set a long random ADMIN_KEY
 #   2. docker compose up -d --build
-#   3. point your Cloudflare Tunnel (or reverse proxy) at http://127.0.0.1:8080
+#   3. nginx: see deploy/nginx-sasankdebapriya.conf (proxies sasankdebapriya.lyfai.me to 127.0.0.1:3003)
 services:
   wedding:
     build: ./site
@@ -10,7 +10,7 @@ services:
     restart: unless-stopped
     init: true
     ports:
-      - "127.0.0.1:${PORT:-8080}:8080"     # only reachable on the server itself; the tunnel publishes it
+      - "127.0.0.1:${PORT:-3003}:8080"     # only reachable on the server itself; nginx proxies to it
     environment:
       ADMIN_KEY: ${ADMIN_KEY:?set ADMIN_KEY in .env}
       TZ: Asia/Kolkata
