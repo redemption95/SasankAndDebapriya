@@ -476,7 +476,7 @@ $('#minus').onclick = () => setG(gc - 1); $('#plus').onclick = () => setG(gc + 1
 
 function showDone(r) {
   const name = (r.name || '').split(' ')[0];
-  $('#okH').textContent = `See you in Puri, ${name}!`;
+  $('#okH').textContent = `See you there, ${name}!`;
   $('#okP').textContent = `We’ve saved your reply for ${r.guests} ${r.guests > 1 ? 'guests' : 'guest'}. You can change it any time.`;
   $('#rsvpCard').classList.add('done');
 }
