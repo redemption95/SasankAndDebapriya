@@ -349,7 +349,7 @@ const MIME = {
 const gzCache = new Map();
 /* cache-busting: the page links its CSS/JS as /app.js?v=<hash of the file>, so browsers and
    Cloudflare fetch fresh files after every deploy instead of an old cached copy */
-const BUSTED = ['/styles.css', '/app.js', '/rituals-art.js', '/boot.js'];
+const BUSTED = ['/styles.css', '/app.js', '/rituals-art.js', '/boot.js', '/story-player.js'];
 const verCache = new Map();
 function assetVersion(rel) {
   const f = path.join(ROOT, rel); let st; try { st = fs.statSync(f); } catch { return ''; }
@@ -361,6 +361,8 @@ function assetVersion(rel) {
 function serveIndex(req, res, file) {
   let html; try { html = fs.readFileSync(file, 'utf8'); } catch { return send(res, 404, 'Not found'); }
   for (const a of BUSTED) html = html.split(`"${a}"`).join(`"${a}?v=${assetVersion(a)}"`);
+  // photos on the page too, so a replaced photo is fetched again instead of a week-old copy
+  html = html.replace(/(src="\/img\/[^"?]+\.(?:webp|jpg|jpeg|png))"/g, (m, u) => { const v = assetVersion(u.slice(5)); return v ? `${u}?v=${v}"` : m; });
   const etag = '"' + crypto.createHash('sha1').update(html).digest('hex').slice(0, 16) + '"';
   const headers = { 'Content-Type': 'text/html; charset=utf-8', ETag: etag, 'Cache-Control': 'no-cache', Vary: 'Accept-Encoding' };
   if (req.headers['if-none-match'] === etag) return send(res, 304, '', headers);
@@ -387,7 +389,7 @@ function serveStatic(req, res, url) {
       'Content-Type': type, ETag: etag, 'Last-Modified': st.mtime.toUTCString(),
       // pages, styles, scripts and content files are re-checked on every visit (cheap 304 when unchanged),
       // so phones always get the latest version; only images are cached for a week
-      'Cache-Control': /^image\/|^font\/|^audio\//.test(type) ? 'public, max-age=604800, stale-while-revalidate=2592000' : 'no-cache',
+      'Cache-Control': /^image\/|^font\/|^audio\/|^video\//.test(type) ? 'public, max-age=604800, stale-while-revalidate=2592000' : 'no-cache',
     };
     if (req.headers['if-none-match'] === etag) return send(res, 304, '', headers);
     const ae = String(req.headers['accept-encoding'] || '');

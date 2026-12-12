@@ -9,3 +9,8 @@ node_modules/
 .DS_Store
 *.tmp
 deploy/nginx.conf
+
+# original photos you drop in for the site (the compressed copies live in site/public)
+photos-inbox/
+# full-quality originals kept for printing (wedding-day props); not for git
+prints/

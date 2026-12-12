@@ -727,95 +727,40 @@ const HOTEL = 'Hotel Golden Palace Rivera, Marine Drive Road, Puri, Odisha', RCC
 }
 
 
-/* ===== our story: horizontal chapters, each with a film strip of photos ===== */
+/* ===== our story: chapter circles that open the Instagram-style story player ===== */
 {
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const line = $('#stLine'), film = $('#film'), panel = $('#stPanel');
-  let chs = [], stCur = -1, photos = [];
-  function frames(ch, ci) {
-    const ps = ch.photos || [];
-    if (!ps.length) {
-      const ph = ch.placeholders || ['Coming soon', 'Coming soon', 'Coming soon'];
-      return ph.map((t, k) => `<figure class="frame empty"><div class="neg"><span class="edge">SD ${String(ci + 1).padStart(2, '0')} ▸ ${k + 1}</span><div class="pic-slot"><b>${esc(t)}</b><small>${ch.upcoming ? 'Photos soon' : 'Photo coming soon'}</small></div></div><figcaption>${esc(t)}</figcaption></figure>`).join('');
-    }
-    return ps.map((p, k) => `<figure class="frame"><div class="neg"><span class="edge">SD ${String(ci + 1).padStart(2, '0')} ▸ ${k + 1}${p.year ? ' · ' + esc(p.year) : ''}${p.sample ? ' · SAMPLE' : ''}</span>
-      <button type="button" class="pic-slot" data-k="${k}" aria-label="Open photo: ${esc(p.caption || ch.title)}"><img src="${esc(p.thumb || p.src)}" alt="${esc(p.caption || '')}" loading="lazy" decoding="async"></button></div>
-      <figcaption>${p.event ? `<b>${esc(p.event)}</b> ` : ''}${esc(p.caption || '')}${p.year ? `<small>${esc(p.year)}</small>` : ''}</figcaption></figure>`).join('');
-  }
-  function showCh(i, dir = 1) {
-    i = Math.max(0, Math.min(chs.length - 1, i)); if (i === stCur) return;
-    const ch = chs[i]; stCur = i;
-    $$('#stLine li').forEach((li, k) => { li.classList.toggle('on', k === i); li.classList.toggle('past', k < i); li.querySelector('button').setAttribute('aria-selected', k === i); });
-    line.style.setProperty('--p', chs.length > 1 ? i / (chs.length - 1) : 0);
-    const on = $$('#stLine li')[i], tr = line.parentNode;
-    if (tr.scrollWidth > tr.clientWidth) tr.scrollTo({ left: on.offsetLeft - tr.clientWidth / 2 + on.offsetWidth / 2, behavior: 'smooth' });
-    $('#stNum').textContent = `Chapter ${i + 1} of ${chs.length}`;
-    $('#stWhen').textContent = ch.when || ''; $('#stWhen').hidden = !ch.when;
-    $('#stTitle').textContent = ch.title; $('#stSub').textContent = ch.sub || '';
-    $('#stDesc').textContent = ch.text || ''; panel.classList.toggle('draft', !!ch.draft); panel.dataset.key = ch.key;
-    stMoreCheck();
-    film.innerHTML = frames(ch, i); film.scrollLeft = 0;
-    panel.style.setProperty('--dir', dir); panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
-    $('#stPrev').disabled = i === 0; $('#stNext').disabled = i === chs.length - 1;
-    photos = (ch.photos || []).map(p => ({ ...p, year: p.year || ch.when || '', title: ch.title }));
-    filmArrows();
-  }
-  function filmArrows() {
-    const max = film.scrollWidth - film.clientWidth;
-    $('#filmPrev').hidden = film.scrollLeft < 8; $('#filmNext').hidden = film.scrollLeft > max - 8 || max <= 0;
-  }
-  film.addEventListener('scroll', filmArrows, { passive: true });
-  const step = () => (film.querySelector('.frame')?.offsetWidth || 240) * 2;
-  $('#filmPrev').onclick = () => film.scrollBy({ left: -step(), behavior: 'smooth' });
-  $('#filmNext').onclick = () => film.scrollBy({ left: step(), behavior: 'smooth' });
-  $('#stPrev').onclick = () => showCh(stCur - 1, -1);
-  $('#stNext').onclick = () => showCh(stCur + 1, 1);
-  // long chapter text: show three lines and a "Read more" that opens the rest in place
-  function stMoreCheck() {
-    const d = $('#stDesc'), m = $('#stMore'), t = $('.st-text');
-    t.classList.remove('open'); m.textContent = 'Read more';
-    requestAnimationFrame(() => { m.hidden = !(d.scrollHeight > d.clientHeight + 2); });
-  }
-  $('#stMore').onclick = () => { const t = $('.st-text'), open = t.classList.toggle('open'); $('#stMore').textContent = open ? 'Show less' : 'Read more'; };
+  let groups = [];
+  const seen = k => $$('#stRings .st-ring')[k]?.classList.add('seen');
+  const play = k => { if (!window.sdPlayer || !groups.length) return; window.sdPlayer.open({ groups, group: k, chapters: true }); seen(k); };
   fetch('/story/story.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
-    chs = d.chapters || [];
-    line.style.setProperty('--n', chs.length);
-    line.innerHTML = chs.map((c, i) => `<li class="k-${esc(c.key)}"><button type="button" role="tab" data-i="${i}"><i>${i + 1}</i><span>${esc(c.label || c.title)}</span>${c.when ? `<small>${esc(c.when)}</small>` : ''}</button></li>`).join('');
-    $$('#stLine button').forEach(b => b.onclick = () => showCh(+b.dataset.i, +b.dataset.i > stCur ? 1 : -1));
-    showCh(0); stFit();
-  }).catch(() => { $('#stDesc').textContent = 'Our story is on its way. Please refresh in a moment.'; });
-  // hold the text area at its tallest chapter so the film never jumps up and down
-  function stFit() {
-    const t = $('.st-text'), keep = stCur; t.style.minHeight = '';
-    let m = 0; chs.forEach((_, i) => { stCur = -1; showCh(i); m = Math.max(m, t.offsetHeight); });
-    t.style.minHeight = m + 'px'; stCur = -1; showCh(keep);
-  }
-  document.fonts?.ready.then(() => chs.length && stFit());
-  { let tm, w = innerWidth; addEventListener('resize', () => { if (innerWidth === w || !chs.length) return; w = innerWidth; clearTimeout(tm); tm = setTimeout(stFit, 200); }); }
-  // swipe the chapter text to change chapter (the film itself scrolls sideways)
-  { let x0 = null; const t = $('.st-text');
-    t.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-    t.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) showCh(stCur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); }); }
-
-  // photo viewer: tap to enlarge, swipe or use arrow keys through the whole story
-  const lb = $('#lb'), img = $('#lbImg');
-  let cur = 0;
-  function show(i) {
-    cur = (i + photos.length) % photos.length; const p = photos[cur];
-    img.classList.remove('in'); img.src = p.src; img.alt = p.caption || p.title;
-    img.onload = () => img.classList.add('in');
-    $('#lbYear').textContent = [p.title, p.year].filter(Boolean).join(' · '); $('#lbCap').textContent = p.caption || ''; $('#lbN').textContent = `${cur + 1} / ${photos.length}`;
-    const nx = photos[(cur + 1) % photos.length]; if (nx) new Image().src = nx.src;
-  }
-  const open = i => { lb.hidden = false; document.documentElement.classList.add('menu-open'); show(i); $('#lbX').focus({ preventScroll: true }); };
-  const close = () => { lb.hidden = true; document.documentElement.classList.remove('menu-open'); };
-  film.addEventListener('click', e => { const b = e.target.closest('button.pic-slot'); if (b) open(+b.dataset.k); });
-  $('#lbX').onclick = close; $('#lbPrev').onclick = () => show(cur - 1); $('#lbNext').onclick = () => show(cur + 1);
-  lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-fig')) close(); });
-  addEventListener('keydown', e => { if (lb.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
-  { let x0 = null; lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-    lb.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); }); }
+    groups = (d.chapters || []).map(ch => {
+      const items = (ch.photos || []).filter(p => !p.sample).map(p => ({ src: p.src, thumb: p.thumb, caption: p.caption, year: p.year, video: p.video }));
+      return { key: ch.key, title: ch.title, label: ch.label, when: ch.when, text: ch.text, soon: ch.soon, guess: ch.guess, items, avatar: items[0]?.thumb || items[0]?.src };
+    });
+    const short = w => (w || '').replace(/ 20(\d\d)$/, ' ’$1');
+    $('#stRings').innerHTML = groups.map((gr, k) => `<button type="button" class="st-ring" data-k="${k}" aria-label="Watch ${esc(gr.title)}"><span class="av">${gr.items.length
+      ? `<img src="${esc(gr.avatar)}" alt="" loading="lazy" decoding="async">` : `<span class="ph k-${esc(gr.key)}">${k + 1}</span>`}</span><b>${esc(gr.label || gr.title)}</b><small>${esc(short(gr.when) || (gr.items.length ? '' : 'Soon')) || '&nbsp;'}</small></button>`).join('');
+    $('#stRings').onclick = e => { const b = e.target.closest('.st-ring'); if (b) play(+b.dataset.k); };
+    $('#stWatch').onclick = () => play(0);
+  }).catch(() => { $('#stRings').innerHTML = '<p class="st-hint">Our story is on its way. Please refresh in a moment.</p>'; });
 }
+
+
+/* people photos (couple, family, helpers): tap a photo to watch that group like Instagram stories
+   (the couple, a family's cards, or the helpers). No chapters here: it closes after the last person. */
+document.addEventListener('click', e => {
+  const im = e.target.closest('.pic img'); if (!im) return;
+  const group = im.closest('.pgrid, .fams, .desk-sides') || im.parentElement;
+  const imgs = [...group.querySelectorAll('.pic img')];
+  const items = imgs.map(x => {
+    const card = x.closest('.fam, .pcard, .hcard, article');
+    const who = card?.querySelector('h3')?.textContent.trim() || x.alt || '', role = card?.querySelector('small')?.textContent.trim() || '';
+    return { src: x.currentSrc || x.src, thumb: x.currentSrc || x.src, caption: role ? `${who} · ${role}` : who };
+  });
+  const title = group.closest('.fgroup')?.querySelector('.fg-title span')?.textContent.trim() || (group.classList.contains('fams') ? 'The couple' : 'Your people for everything');
+  if (window.sdPlayer) window.sdPlayer.open({ groups: [{ title, items, avatar: items[0]?.src }], group: 0, item: Math.max(0, imgs.indexOf(im)), chapters: false });
+});
 
 
 /* first screen: if the countdown would sit under the bottom nav (short screens, Edge's address bar),
@@ -862,7 +807,7 @@ if (P.has('debug')) {
 /* background music: "Snehithane" on violin (Riya Sebastian's cover). Nothing downloads until the guest
    taps the speaker; then it streams, fades in, loops, is remembered, and pauses when the tab is hidden. */
 {
-  const btn = $('#sndBtn'), KEY = 'sd-music', SRC = '/sound/snehithane.m4a', VOL = .7;
+  const btn = $('#sndBtn'), KEY = 'sd-music', SRC = '/sound/snehithane.m4a?v=2', VOL = .7;
   const AC = window.AudioContext || window.webkitAudioContext;
   let audio = null, ctx = null, gain = null, on = false, pauseT = 0;
 
@@ -899,6 +844,15 @@ if (P.has('debug')) {
   const arm = () => { if (!armed) { armed = true; EVS.forEach(t => addEventListener(t, onGesture, true)); } };
   const disarm = () => { armed = false; EVS.forEach(t => removeEventListener(t, onGesture, true)); };
 
+  // story videos: dip the music while one plays, bring it back after
+  // phones may pause the song outright while a video plays, so on the way back restart it if needed
+  window.sdMusicDuck = down => {
+    if (!on || !audio) return;
+    if (down) { if (!audio.paused) fade(0, .4); return; }
+    ctx?.resume();
+    if (audio.paused) { if (gain) gain.gain.value = 0; audio.play().then(() => fade(VOL, 1.5)).catch(() => {}); }
+    else fade(VOL, 1.5);
+  };
   function set(v, remember = true) {
     on = v; btn.setAttribute('aria-pressed', v);
     btn.setAttribute('aria-label', v ? 'Mute music' : 'Play music: Snehithane on violin');
@@ -910,12 +864,12 @@ if (P.has('debug')) {
 
   // tapping the speaker while it's "on" but still waiting for a first tap starts it instead of muting
   btn.addEventListener('click', () => { if (on && audio && audio.paused && armed) { disarm(); start(); } else set(!on); });
+  window.sdMusic = { isOn: () => on, toggle: () => btn.click(), duck: d => window.sdMusicDuck(d) };
   // on by default, unless this guest muted it before; loads after the page so it never slows it down
   let muted = false; try { muted = localStorage.getItem(KEY) === '0'; } catch {}
   if (!muted) {
+    // nothing downloads until the guest's first tap (the "Open invitation" cover): the song streams from there
     btn.setAttribute('aria-pressed', 'true'); on = true; arm();
-    const go = () => setTimeout(() => { if (on && !(audio && !audio.paused)) start().then(ok => { if (!ok && on) arm(); }); }, 1200);
-    document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true });
   }
   document.addEventListener('visibilitychange', () => {
     if (!audio || !on) return;
@@ -929,10 +883,16 @@ if (P.has('debug')) {
   const w = $('#welcome'), root = document.documentElement;
   if (w && !root.classList.contains('opened')) {
     const to = P.get('to'); if (to) $('#wcDear').textContent = `Dear ${to.slice(0, 40)},`;
+    // no scrolling or rubber-banding while the cover is up
+    const block = e => { if (e.cancelable) e.preventDefault(); };
+    ['touchmove', 'wheel'].forEach(t => w.addEventListener(t, block, { passive: false }));
+    // every visit starts at the home screen once the cover opens (drop any #section left in the address)
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+    scrollTo(0, 0);
     $('#wcOpen').addEventListener('click', () => {
-      try { localStorage.setItem('sd-opened', '1'); } catch {}
       w.classList.add('out'); root.classList.add('opened');
-      setTimeout(() => { w.remove(); if (location.hash) document.querySelector(location.hash)?.scrollIntoView(); }, 1400);
+      setTimeout(() => w.remove(), 1400);
     }, { once: true });
   } else w?.remove();
 }

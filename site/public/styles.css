@@ -861,7 +861,7 @@ html.menu-open{overflow:hidden}
 .st-line li.past i{background:var(--maroon);border-color:var(--maroon);color:#fff}
 .st-line li.on i{background:var(--red);border-color:var(--red);color:#fff;transform:scale(1.15);animation:pulse 1.4s ease-in-out infinite}
 .st-line li.on span{color:var(--red);font-weight:600}
-.st-line .k-engage i,.st-line .k-marriage i{border-color:var(--red)}
+.st-line .k-proposal i,.st-line .k-engage i,.st-line .k-marriage i{border-color:var(--red)}
 .st-line .k-marriage i::after{content:"♥";position:absolute;font-size:9px;transform:translate(13px,-12px);color:var(--red)}
 .st-panel{padding:14px 18px 0;display:grid;gap:14px}
 .st-panel.swap .st-text{animation:ritIn .45s cubic-bezier(.2,.7,.2,1)}
@@ -1709,7 +1709,7 @@ a.mode:active{transform:scale(.98)}
   .pcard em{font-size:13px;height:1.35em;line-height:1.35em}
   .pcard .pc-acts{flex-direction:row!important;gap:6px;padding-top:8px}
   .pc-wa,.pc-call{flex:1 1 0!important;height:38px;padding:0!important;max-width:none;justify-content:center}
-  .pc-wa{font-size:0!important}.pc-call{font-size:0!important}
+  .pc-wa{font-size:0!important;gap:0}.pc-call{font-size:0!important;gap:0}
   .pc-wa svg,.pc-call svg{width:20px!important;height:20px!important}
   .fg-title{margin-bottom:8px}
   .fam-groups{gap:20px}
@@ -1735,9 +1735,6 @@ a.mode:active{transform:scale(.98)}
   .snd-btn,.menu-btn{width:38px;height:38px;padding:0;justify-content:center}
   .snd-btn svg{width:18px;height:18px}
 }
-/* keep the full "Sasank & Debapriya" visible next to RSVP · sound · menu */
-@media (max-width:420px){ .brand-txt b{font-size:15px} .brand{gap:8px} .brand .mono,.brand .mono img{width:40px;height:40px} }
-@media (max-width:379px){ .brand-txt b{font-size:14px} .brand{gap:6px} .brand .mono,.brand .mono img{width:36px;height:36px} .top .btn{padding:0 11px} .top-r{gap:4px} }
 .snd-btn.loading .snd-wave{opacity:1;transform:none;border-color:rgba(184,20,44,.15);border-top-color:var(--red);animation:sndSpin .9s linear infinite}
 @keyframes sndSpin{to{transform:rotate(360deg)}}
 
@@ -1779,3 +1776,154 @@ html.js:not(.opened) .hero,html.js:not(.opened) .hero *{animation-play-state:pau
 .welcome.out .wc-l{box-shadow:inset -1px 0 0 rgba(217,154,30,.55),18px 0 40px -20px rgba(94,11,22,.35)}
 .welcome.out .wc-r{box-shadow:inset 1px 0 0 rgba(217,154,30,.55),-18px 0 40px -20px rgba(94,11,22,.35)}
 .wc-l::before,.wc-l::after{right:0}.wc-r::before,.wc-r::after{left:0}
+.pc-wa.is-off,.pc-call.is-off{opacity:.38;filter:grayscale(1);cursor:not-allowed;pointer-events:none;user-select:none}
+/* no RSVP in the top bar (it's in the dock): the "Celebrating Sasank & Debapriya" title gets the room */
+.brand-txt small{font-size:11px}
+.brand-txt b{font-size:19px}
+@media (max-width:380px){ .brand-txt b{font-size:17.5px} .brand{gap:10px} }
+/* cover: hard scroll lock (phones ignore overflow:hidden on body alone), so nothing moves behind it
+   and the address bar never collapses and opens gaps */
+html.js:not(.opened),html.js:not(.opened) body{overflow:hidden;overscroll-behavior:none}
+html.js:not(.opened) body{position:fixed;inset:0;width:100%}
+.welcome{touch-action:none;overscroll-behavior:none;background:var(--ivory)}
+.welcome.out{background:transparent}
+/* enlarged people photos: tap a circle photo to open it */
+.pic:has(img){cursor:zoom-in}
+.pic img{pointer-events:auto}
+.lb.lb-single .lb-nav{display:none}
+.lb.lb-single .lb-fig img{max-width:min(86vw,520px);border-radius:18px}
+/* story: chapter text never shrinks into a half line; tall photos show their top (faces) in the film */
+@media (max-width:599px){ .st-text p{flex:none} }
+.pic-slot img{object-position:50% 18%}
+@media (max-width:599px){ .st-meta .st-when{display:none!important} }
+/* vacation tips: WhatsApp first, call beside it */
+.tip-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.tip-acts .tip-note{margin-top:0}
+.tip-call{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#fff;border:1.5px solid var(--red);color:var(--red);font-weight:700;font-size:13px;text-decoration:none}
+.tip-call svg{width:13px;height:13px;flex:none}
+.tip-acts .tn-s{display:none}
+@media (max-width:599px){
+  .tip-acts{flex-wrap:nowrap;gap:8px}
+  .tip-acts .tn-l{display:none}.tip-acts .tn-s{display:inline}
+  .tip-acts .tip-note{flex:1 1 auto;justify-content:center;padding:8px 10px;font-size:13px;min-width:0}
+  .tip-acts .tip-call{flex:none;padding:8px 12px;font-size:13px}
+}
+.wc-note{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--maroon);letter-spacing:0;margin-top:14px}
+.wc-note span{font-style:normal;color:var(--gold);margin-left:2px}
+/* story videos: play badge in the film, full player in the viewer */
+.vid-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:rgba(42,18,22,.6);color:#fff;display:grid;place-items:center;font-size:18px;padding-left:3px;box-shadow:0 0 0 2px rgba(255,255,255,.75);pointer-events:none}
+.lb-vid{max-width:94vw;max-height:78svh;border-radius:12px;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lb-fig img[hidden],.lb-vid[hidden]{display:none}
+.wc-forever{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-style:italic;font-size:clamp(17px,4.6vw,22px);color:var(--red);margin:10px 0 0;animation:fadeup .9s ease .55s both}
+.wc-forever i{width:28px;height:1px;background:var(--gold);opacity:.7}
+.wc-forever{margin:0 0 18px;animation-delay:0s}
+
+/* ===== Instagram-style story player (Our story chapters + people photos) ===== */
+.sp{position:fixed;inset:0;z-index:200;background:#111;color:#fff;touch-action:none;overflow:hidden;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.sp[hidden]{display:none}
+.sp *{-webkit-touch-callout:none}
+.sp img{-webkit-user-drag:none;pointer-events:none}
+.sp-bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) brightness(.7) saturate(1.2);transform:scale(1.1)}
+.sp-img,.sp-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .25s}
+.sp-vid{background:#000;z-index:1}.sp-vid[hidden]{display:none}
+.sp-top{position:absolute;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top)) 12px 30px;background:linear-gradient(rgba(0,0,0,.55),transparent);z-index:4;transition:opacity .25s}
+.sp-bars{display:flex;gap:4px}
+.sp-bar{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.sp-bar i{display:block;height:100%;width:0;background:#fff}
+.sp-head{display:flex;align-items:center;gap:10px;margin-top:10px}
+.sp-av{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);flex:none}
+.sp-title{font:500 17px var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.sp-date{opacity:.75;font-size:12px;white-space:nowrap}
+.sp-snd,.sp-x{width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;display:grid;place-items:center;flex:none;font-size:20px;padding:0;cursor:pointer}
+.sp-snd{margin-left:auto}.sp-snd svg{width:20px;height:20px;grid-area:1/1}.sp-snd .off{display:none}
+.sp-snd[aria-pressed="false"] .on{display:none}.sp-snd[aria-pressed="false"] .off{display:block}
+.sp-cap{position:absolute;left:0;right:0;bottom:0;padding:60px 18px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.75));z-index:4;transition:opacity .25s}
+.sp-cap p{font:400 19px/1.3 var(--serif);margin:0 0 12px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.sp-rx{display:flex;gap:8px}
+.sp-rx button{width:48px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);font-size:19px;padding:0;cursor:pointer}
+.sp-rx button.mine{background:#fff;border-color:#fff}
+.sp-float{position:absolute;bottom:120px;font-size:34px;z-index:5;animation:spFloat 1.4s ease-out forwards;pointer-events:none}
+@keyframes spFloat{to{transform:translateY(-220px) scale(1.4);opacity:0}}
+.sp.sp-clean .sp-top,.sp.sp-clean .sp-cap,.sp.sp-clean .sp-toast{opacity:0;pointer-events:none}
+/* opener card: chapter text on a colour page */
+.sp-intro{position:absolute;inset:0;z-index:2;display:none;flex-direction:column;justify-content:center;padding:150px 26px 150px;--a:#7a1022;--b:#2a0710;background:radial-gradient(120% 70% at 85% 0%,rgba(255,255,255,.10),transparent 55%),linear-gradient(160deg,var(--a),var(--b))}
+.sp-intro::before{content:"";position:absolute;inset:16px;border:1px solid rgba(243,198,107,.35);border-radius:22px;pointer-events:none}
+.sp-intro::after{content:"";position:absolute;right:-60px;bottom:-60px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(243,198,107,.18);box-shadow:0 0 0 30px rgba(243,198,107,.05);pointer-events:none}
+.sp[data-type="intro"] .sp-intro,.sp[data-type="soon"] .sp-intro{display:flex}
+.sp[data-type="intro"] .sp-cap,.sp[data-type="soon"] .sp-cap,.sp[data-type="guess"] .sp-cap{display:none}
+.sp-num{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#f3c66b}
+.sp-intro h3{font:400 38px/1.05 var(--serif);margin:8px 0 4px}
+.sp-when{font-size:13px;font-weight:600;letter-spacing:.06em;color:#f6e6df;opacity:.85;margin-bottom:18px}
+.sp-intro p{font:400 19px/1.5 var(--serif);margin:0}
+.sp-go{margin-top:22px;font-size:12.5px;opacity:.7;letter-spacing:.04em}
+.sp-soon{display:flex;width:max-content;align-items:center;gap:8px;margin-top:18px;padding:9px 16px;border-radius:999px;border:1px dashed rgba(243,198,107,.7);color:#f3c66b;font:700 13px var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.sp-intro.k-met{--a:#9c1530;--b:#3a0812}.sp-intro.k-grow{--a:#1f3a68;--b:#0c1630}.sp-intro.k-hard{--a:#3d4250;--b:#15171d}
+.sp-intro.k-love{--a:#a3324f;--b:#3d0d1d}.sp-intro.k-adventure{--a:#1f6b66;--b:#0b2b29}.sp-intro.k-celebrate{--a:#a8661a;--b:#3e2208}
+.sp-intro.k-proposal{--a:#b8142c;--b:#40050f}.sp-intro.k-engage{--a:#6b2a6b;--b:#260c26}.sp-intro.k-prewed{--a:#8a5a2b;--b:#2e1c0b}.sp-intro.k-marriage{--a:#9c1530;--b:#2e0610}
+/* guess card */
+.sp-card{position:absolute;inset:0;z-index:2;display:none;align-items:center;justify-content:center;padding:24px;background:radial-gradient(120% 80% at 50% 0,#3a0d16,#140608)}
+.sp[data-type="guess"] .sp-card{display:flex}
+.sp-card-in{width:100%;max-width:420px;text-align:center}
+.sp-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#f3c66b}
+.sp-card h3{font:400 26px/1.15 var(--serif);margin:10px 0 18px}
+.sp-opts{display:grid;gap:10px}
+.sp-opts button{height:52px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:600 16px var(--sans);cursor:pointer}
+.sp-opts button.right{background:#1f8f3b;border-color:#1f8f3b}.sp-opts button.wrong{background:rgba(184,20,44,.6);border-color:transparent}
+.sp-reveal{min-height:48px;margin:14px 0 6px;font:400 17px/1.35 var(--serif);color:#f6e6df}
+.sp-auto{margin-top:12px;font-size:13px;color:#f6e6df;opacity:.75}
+/* chapter label + box turn */
+.sp-toast{position:absolute;left:50%;top:calc(118px + env(safe-area-inset-top));transform:translate(-50%,-50%);z-index:7;background:rgba(255,253,249,.95);color:var(--maroon);padding:12px 20px;border-radius:999px;font:600 15px var(--sans);box-shadow:0 18px 40px rgba(0,0,0,.4);opacity:0;pointer-events:none;white-space:nowrap}
+.sp-toast b{font:500 17px var(--serif);color:var(--red);margin-left:6px}
+.sp-toast.on{animation:spToast 1.5s ease forwards}
+@keyframes spToast{0%{opacity:0;transform:translate(-50%,-50%) scale(.85)}15%,75%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
+body.sp-cubing::before{content:"";position:fixed;inset:0;background:#000;z-index:199}
+.sp.sp-in-next{animation:spInNext .7s cubic-bezier(.45,.05,.25,1) both;transform-origin:left center}
+.sp.sp-in-prev{animation:spInPrev .7s cubic-bezier(.45,.05,.25,1) both;transform-origin:right center}
+.sp-old{pointer-events:none;z-index:201}
+.sp-old.sp-out-next{animation:spOutNext .7s cubic-bezier(.45,.05,.25,1) both;transform-origin:right center}
+.sp-old.sp-out-prev{animation:spOutPrev .7s cubic-bezier(.45,.05,.25,1) both;transform-origin:left center}
+@keyframes spInNext{from{transform:perspective(1100px) translateX(100%) rotateY(90deg);filter:brightness(.45)}to{transform:none;filter:none}}
+@keyframes spInPrev{from{transform:perspective(1100px) translateX(-100%) rotateY(-90deg);filter:brightness(.45)}to{transform:none;filter:none}}
+@keyframes spOutNext{0%{transform:none;opacity:1}45%{opacity:.5;filter:brightness(.4)}60%,100%{transform:perspective(1100px) translateX(-100%) rotateY(-90deg);opacity:0}}
+@keyframes spOutPrev{0%{transform:none;opacity:1}45%{opacity:.5;filter:brightness(.4)}60%,100%{transform:perspective(1100px) translateX(100%) rotateY(90deg);opacity:0}}
+/* people mode: name and role under the photo, no reactions */
+.sp.sp-people .sp-rx{display:none}
+/* chapter circles + "Watch our story unfold", inside the Our story card */
+.st-stories{padding:16px 16px 4px}
+.st-rings{display:flex;align-items:flex-start;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.st-rings::-webkit-scrollbar{display:none}
+.st-ring{flex:none;width:90px;display:flex;flex-direction:column;align-items:center;text-align:center;border:0;background:none;padding:0;cursor:pointer;scroll-snap-align:start;color:inherit;font:inherit}
+.st-ring .av{width:84px;height:84px;border-radius:50%;padding:3px;background:conic-gradient(var(--gold),var(--red),var(--gold))}
+.st-ring.seen .av{background:var(--line)}
+.st-ring .av img,.st-ring .av .ph{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--paper);display:block}
+.st-ring .av .ph{display:grid;place-items:center;font:400 30px var(--serif);color:#fff}
+.st-ring b{display:block;width:100%;font-size:12px;font-weight:600;margin-top:6px;line-height:1.25;height:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-ring small{display:block;width:100%;font-size:10.5px;color:var(--mute);line-height:1.3;height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-watch{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:50px;border-radius:999px;border:0;background:var(--red);color:#fff;font:700 15.5px var(--sans);margin:6px 0 6px;box-shadow:0 14px 30px -14px rgba(184,20,44,.7);cursor:pointer}
+.st-hint{font-size:12.5px;color:var(--mute);text-align:center;margin:0 0 8px;line-height:1.4}
+@media (min-width:900px){ .st-stories{padding:22px 26px 6px} .st-watch{max-width:360px;margin:6px auto} }
+.st-ring .av .ph{background:linear-gradient(160deg,#7a1022,#2a0710)}.st-ring .av .ph.k-prewed{background:linear-gradient(160deg,#8a5a2b,#2e1c0b)}.st-ring .av .ph.k-marriage{background:linear-gradient(160deg,#9c1530,#2e0610)}
+/* people photos: Instagram-style gold story ring that slowly turns, so guests know the photo opens */
+@property --ring{syntax:'<angle>';inherits:false;initial-value:0deg}
+.pic:has(img){box-shadow:none;background:conic-gradient(from var(--ring),#f3c66b,var(--gold),var(--red),#f3c66b,var(--gold),#f3c66b);animation:picRing 4s linear infinite;cursor:pointer}
+.pic:has(img) img{inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);border-radius:50%;border:2px solid var(--paper);box-sizing:border-box}
+.pic:has(img):active{transform:scale(.96);transition:transform .12s}
+@keyframes picRing{to{--ring:360deg}}
+.pic.seen:has(img){animation:none;background:conic-gradient(var(--line),var(--line))}
+@media (prefers-reduced-motion:reduce){ .pic:has(img){animation:none} }
+/* stronger story ring: thicker, brighter, faster, with a soft pulsing glow */
+.pic:has(img){background:conic-gradient(from var(--ring),#ffd76a 0deg,#ff9f1a 70deg,#e8173c 140deg,#b8142c 200deg,#ff9f1a 270deg,#ffd76a 330deg,#fff4c2 345deg,#ffd76a 360deg);animation:picRing 2.6s linear infinite,picGlow 2.2s ease-in-out infinite}
+.pic:has(img) img{inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);border-width:2.5px}
+@keyframes picGlow{0%,100%{box-shadow:0 0 0 0 rgba(232,23,60,.0),0 4px 14px -4px rgba(184,20,44,.45)}50%{box-shadow:0 0 0 5px rgba(255,159,26,.22),0 6px 22px -2px rgba(232,23,60,.55)}}
+@media (prefers-reduced-motion:reduce){ .pic:has(img){animation:none} }
+/* story circles: the same turning gold ring + glow as the people photos */
+.st-ring .av{background:conic-gradient(from var(--ring),#ffd76a 0deg,#ff9f1a 70deg,#e8173c 140deg,#b8142c 200deg,#ff9f1a 270deg,#ffd76a 330deg,#fff4c2 345deg,#ffd76a 360deg);animation:picRing 2.6s linear infinite,picGlow 2.2s ease-in-out infinite;padding:4px}
+.st-ring .av img,.st-ring .av .ph{border-width:2.5px}
+.st-ring.seen .av{animation:none;background:var(--line);box-shadow:none}
+.st-ring:active .av{transform:scale(.96);transition:transform .12s}
+@media (prefers-reduced-motion:reduce){ .st-ring .av{animation:none} }
+.st-stories{padding-top:18px}
+/* family and helper photos: bigger, so the ring reads clearly */
+.pcard .pic{--s:clamp(84px,24vw,104px)!important;margin-bottom:10px}
+.hc-top .pic{--s:72px!important}
+@media (max-width:599px){ .pcard .pic{--s:84px!important;margin-bottom:8px} .hc-top .pic{--s:64px!important} }

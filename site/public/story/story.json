@@ -1,253 +1,639 @@
 {
- "_how_to_edit": "One entry per story point, in order (not by year). Each photo can come from any year: give it \"year\" (shown on the film edge) and a caption that says something good about that moment. Add photos with tools/add-story-photo.sh, then list them (src = large, thumb = small). Remove \"draft\": true once a chapter's story is written; remove \"sample\": true stand-in photos. For Marriage, add photos as each event happens; \"event\" names it (e.g. Haldi).",
- "chapters": [
-  {
-   "key": "met",
-   "label": "How we met",
-   "title": "How we met",
-   "draft": true,
-   "text": "Where it all began. The story of our first hello is coming soon.",
-   "photos": [
+  "_how_to_edit": "One entry per story point, in order (not by year). Each photo can come from any year: give it \"year\" (shown on the film edge) and a caption that says something good about that moment. Add photos with tools/add-story-photo.sh, then list them (src = large, thumb = small). Remove \"draft\": true once a chapter's story is written; remove \"sample\": true stand-in photos. For Marriage, add photos as each event happens; \"event\" names it (e.g. Haldi). After adding or changing photos, run: python3 tools/stamp-story.py (stamps each link so phones fetch the new photo).",
+  "chapters": [
     {
-     "src": "img/konark.webp",
-     "caption": "Sample · the day everything began",
-     "sample": true,
-     "year": 2014
+      "key": "met",
+      "label": "How we met",
+      "title": "How we met",
+      "text": "November 2016, Innovision, the techfest at NIT Rourkela. Sasank was flying a drone for the show, and Debapriya was in the crowd watching. Somewhere between the sky and the crowd, two strangers noticed each other, and kept noticing. Hellos turned into long talks, a Facebook friend request, numbers exchanged, little trips around Rourkela… little did they know what story lay ahead.",
+      "photos": [
+        {
+          "src": "story/img/met-1-innovision.webp?v=be9cb935",
+          "thumb": "story/img/met-1-innovision-sm.webp?v=a80b6674",
+          "year": "Nov 2016",
+          "caption": "Innovision 2016, where two strangers first noticed each other"
+        },
+        {
+          "src": "story/img/met-2-facebook.webp?v=c77edeb3",
+          "thumb": "story/img/met-2-facebook-sm.webp?v=c5afaf1d",
+          "year": "",
+          "caption": "Then came the Facebook friend request…"
+        },
+        {
+          "src": "story/img/met-3-numbers.webp?v=4e3103bf",
+          "thumb": "story/img/met-3-numbers-sm.webp?v=7ea3ea02",
+          "year": "",
+          "caption": "…numbers exchanged, conversations that never ended"
+        },
+        {
+          "src": "story/img/met-4-ahead.webp?v=2003882b",
+          "thumb": "story/img/met-4-ahead-sm.webp?v=660b8403",
+          "year": "",
+          "caption": "Winter evenings and warm conversations"
+        },
+        {
+          "src": "story/img/met-5-rourkela-trips.webp?v=5688da82",
+          "thumb": "story/img/met-5-rourkela-trips-sm.webp?v=5374205b",
+          "year": "",
+          "caption": "Trips around Rourkela, on top of the world. Little did they know what lay ahead"
+        }
+      ],
+      "when": "Nov 2016",
+      "guess": {
+        "q": "Where did they first meet?",
+        "opts": [
+          "NIT Rourkela techfest",
+          "A college canteen",
+          "A friend’s wedding"
+        ],
+        "a": 0,
+        "why": "Innovision 2016, during Sasank’s drone show."
+      }
     },
     {
-     "src": "img/puri-boats.webp",
-     "caption": "Sample · the smile that started it all",
-     "sample": true,
-     "year": 2014
+      "key": "grow",
+      "label": "Growing up",
+      "title": "Growing up together",
+      "text": "Then came the distance. Calls that never ended stretched past midnight, and somewhere in them two people fell for each other completely. There were stolen leaves and secret journeys, hundreds of kilometres for just a few hours together, and goodbyes that never got easier. The miles were long and the longing was longer, but they kept finding time for small celebrations, and nobody gave up.",
+      "photos": [
+        {
+          "src": "story/img/grow-1-video-calls.webp?v=8e62a6a4",
+          "thumb": "story/img/grow-1-video-calls-sm.webp?v=819efe68",
+          "year": "Jul 2019",
+          "caption": "2:41 AM: the video-calling phase, when goodnights took hours"
+        },
+        {
+          "src": "story/img/grow-2-letter.webp?v=71af09c2",
+          "thumb": "story/img/grow-2-letter-sm.webp?v=3ff3ec4b",
+          "year": "",
+          "caption": "Words written across the miles: “I’m a home.”"
+        },
+        {
+          "src": "story/img/grow-3-together.webp?v=ebd83410",
+          "thumb": "story/img/grow-3-together-sm.webp?v=dcbf57ae",
+          "year": "",
+          "caption": "Hours together, after miles apart"
+        },
+        {
+          "src": "story/img/grow-4-stolen-leaves.webp?v=c58f803c",
+          "thumb": "story/img/grow-4-stolen-leaves-sm.webp?v=78e8aedd",
+          "year": "",
+          "caption": "Stolen leaves, secret trips, one shared meal"
+        },
+        {
+          "src": "story/img/grow-5-every-minute.webp?v=6bf5c4d3",
+          "thumb": "story/img/grow-5-every-minute-sm.webp?v=da6d36eb",
+          "year": "",
+          "caption": "Making every minute count"
+        },
+        {
+          "src": "story/img/grow-6-small-celebrations.webp?v=6130942b",
+          "thumb": "story/img/grow-6-small-celebrations-sm.webp?v=b00b7cd5",
+          "year": "",
+          "caption": "Finding time for small celebrations"
+        },
+        {
+          "src": "story/img/grow-7-ride-back.webp?v=7a200c0f",
+          "thumb": "story/img/grow-7-ride-back-sm.webp?v=e15b4a8b",
+          "year": "",
+          "caption": "The ride back: goodbyes were always the hardest part"
+        },
+        {
+          "src": "story/img/grow-8-never-gave-up.webp?v=49309aef",
+          "thumb": "story/img/grow-8-never-gave-up-sm.webp?v=bcfe3f21",
+          "year": "",
+          "caption": "The distance was long. Nobody gave up."
+        }
+      ],
+      "guess": {
+        "q": "What time was that video-call screenshot taken?",
+        "opts": [
+          "10:30 PM",
+          "Midnight",
+          "2:41 AM"
+        ],
+        "a": 2,
+        "why": "2:41 AM. Goodnights really did take hours."
+      }
     },
     {
-     "src": "img/puri-sunrise.webp",
-     "caption": "Sample · where it all started",
-     "sample": true,
-     "year": 2014
+      "key": "hard",
+      "label": "Hard times",
+      "title": "Hard times",
+      "text": "Not every chapter was easy. Jobs and studies pulled them in different directions, and some weeks there was barely time for a call. The distance wore them down; self-doubt crept in during restless nights, and at times it felt like everything was falling apart. There were hospital beds too, for both of them. But each time one of them fell, the other held on, and they came through it together.",
+      "photos": [
+        {
+          "src": "story/img/hard-1-asleep-on-calls.webp?v=03b8b9e9",
+          "thumb": "story/img/hard-1-asleep-on-calls-sm.webp?v=d708ab12",
+          "year": "",
+          "caption": "Too tired to talk, too in love to hang up"
+        },
+        {
+          "src": "story/img/hard-2-restless-nights.webp?v=32ee7d5d",
+          "thumb": "story/img/hard-2-restless-nights-sm.webp?v=a9d310b9",
+          "year": "",
+          "caption": "Restless nights and quiet self-doubt"
+        },
+        {
+          "src": "story/img/hard-3-hospital-him.webp?v=db6f02ee",
+          "thumb": "story/img/hard-3-hospital-him-sm.webp?v=a91631a5",
+          "year": "",
+          "caption": "Some days ended in hospital beds…"
+        },
+        {
+          "src": "story/img/hard-4-hospital-her.webp?v=43bd3cd6",
+          "thumb": "story/img/hard-4-hospital-her-sm.webp?v=eebf9cf2",
+          "year": "",
+          "caption": "…and they took turns holding each other up"
+        },
+        {
+          "src": "story/img/hard-5-busy-chasing.webp?v=d3269930",
+          "thumb": "story/img/hard-5-busy-chasing-sm.webp?v=20a60aff",
+          "year": "",
+          "caption": "Busy chasing dreams, miles and schedules apart"
+        },
+        {
+          "src": "story/img/hard-6-packing-again.webp?v=81b07d1e",
+          "thumb": "story/img/hard-6-packing-again-sm.webp?v=797bf296",
+          "year": "",
+          "caption": "Packing up again: the goodbyes kept coming"
+        },
+        {
+          "src": "story/img/hard-7-still-standing.webp?v=b0c5b8d3",
+          "thumb": "story/img/hard-7-still-standing-sm.webp?v=6e0a0711",
+          "year": "",
+          "caption": "Still standing, side by side"
+        },
+        {
+          "src": "story/img/hard-8-the-call.webp?v=ba6b9805",
+          "thumb": "story/img/hard-8-the-call-sm.webp?v=a9bb5814",
+          "year": "",
+          "caption": "Some days a phone call was all they had, and it was enough"
+        }
+      ],
+      "guess": {
+        "q": "Who ended up in a hospital bed?",
+        "opts": [
+          "Sasank",
+          "Debapriya",
+          "Both of them"
+        ],
+        "a": 2,
+        "why": "Both, at different times, and the other held on each time."
+      }
+    },
+    {
+      "key": "love",
+      "label": "Loving",
+      "title": "Loving",
+      "text": "Something kept them tied together. With every passing year they loved each other a little more, respected each other a little more, and understood each other a little better. They shared every meal and every dessert (and happily grew a little rounder together), turned ordinary evenings into parties, and found that home was simply wherever the other one was.",
+      "photos": [
+        {
+          "src": "story/img/love-1-tied-together.webp?v=d1d6ff72",
+          "thumb": "story/img/love-1-tied-together-sm.webp?v=35d24fe7",
+          "year": "",
+          "caption": "Something kept them tied together"
+        },
+        {
+          "src": "story/img/love-2-more-every-day.webp?v=fdf3bbd6",
+          "thumb": "story/img/love-2-more-every-day-sm.webp?v=6796bb2c",
+          "year": "",
+          "caption": "Loving each other a little more every day"
+        },
+        {
+          "src": "story/img/love-3-long-dinners.webp?v=d7d5464f",
+          "thumb": "story/img/love-3-long-dinners-sm.webp?v=27f02f69",
+          "year": "",
+          "caption": "Respect, laughter and long dinners"
+        },
+        {
+          "src": "story/img/love-4-sharing-dessert.webp?v=d8ede910",
+          "thumb": "story/img/love-4-sharing-dessert-sm.webp?v=b4328464",
+          "year": "",
+          "caption": "Sharing everything, especially dessert…"
+        },
+        {
+          "src": "story/img/love-5-growing-rounder.webp?v=5caf9842",
+          "thumb": "story/img/love-5-growing-rounder-sm.webp?v=71bfee02",
+          "year": "",
+          "caption": "…and happily growing a little rounder together"
+        },
+        {
+          "src": "story/img/love-6-understanding.webp?v=4148b840",
+          "thumb": "story/img/love-6-understanding-sm.webp?v=d0f618cb",
+          "year": "",
+          "caption": "Understanding each other better every year"
+        },
+        {
+          "src": "story/img/love-7-lazy-days.webp?v=6dfe591d",
+          "thumb": "story/img/love-7-lazy-days-sm.webp?v=4200f901",
+          "year": "",
+          "caption": "Lazy days and silly selfies"
+        },
+        {
+          "src": "story/img/love-8-comfortable.webp?v=bba54c8c",
+          "thumb": "story/img/love-8-comfortable-sm.webp?v=5bc14f08",
+          "year": "",
+          "caption": "Comfortable in each other’s company"
+        },
+        {
+          "src": "story/img/love-9-still-that-look.webp?v=6a679860",
+          "thumb": "story/img/love-9-still-that-look-sm.webp?v=127eb006",
+          "year": "",
+          "caption": "Still looking at each other like that"
+        },
+        {
+          "src": "story/img/love-10-home.webp?v=be662ed0",
+          "thumb": "story/img/love-10-home-sm.webp?v=392055d2",
+          "year": "",
+          "caption": "Home is wherever they are together"
+        }
+      ],
+      "guess": {
+        "q": "Who’s the better cook?",
+        "opts": [
+          "Sasank",
+          "Debapriya"
+        ],
+        "a": 1,
+        "why": "Debapriya… but when it’s non-veg, Sasank takes over."
+      }
+    },
+    {
+      "key": "adventure",
+      "label": "Adventures",
+      "title": "Adventures",
+      "text": "They took little adventures of their own: a first trip to Goa, snow in Manali, misty days in Darjeeling, and countless small escapes in between. And on ordinary days they kept finding fun in the mundane, turning errands into outings and weekends into stories.",
+      "photos": [
+        {
+          "src": "story/img/adv-2-goa-scooter.webp?v=259b7b51",
+          "thumb": "story/img/adv-2-goa-scooter-sm.webp?v=86903c93",
+          "year": "Dec 2019",
+          "caption": "Their first trip: Goa, and a scooter to explore it"
+        },
+        {
+          "src": "story/img/adv-3-goa-beach.webp?v=4fb5ebb6",
+          "thumb": "story/img/adv-3-goa-beach-sm.webp?v=1cc20675",
+          "year": "Dec 2019",
+          "caption": "Sun, sea and the two of them"
+        },
+        {
+          "src": "story/img/adv-4-beach-shacks.webp?v=222df2a7",
+          "thumb": "story/img/adv-4-beach-shacks-sm.webp?v=236c6283",
+          "year": "Dec 2019",
+          "caption": "Beach shacks and lazy afternoons"
+        },
+        {
+          "src": "story/img/adv-5-hill-sunsets.webp?v=5357a652",
+          "thumb": "story/img/adv-5-hill-sunsets-sm.webp?v=f93d3c1c",
+          "year": "2020",
+          "caption": "Chasing sunsets on the hills"
+        },
+        {
+          "src": "story/img/adv-6-manali.webp?v=12beeed4",
+          "thumb": "story/img/adv-6-manali-sm.webp?v=a86d6aa1",
+          "year": "Dec 2021",
+          "caption": "Manali: bundled up for the mountains"
+        },
+        {
+          "src": "story/img/adv-7-cozy-cold.webp?v=38af9173",
+          "thumb": "story/img/adv-7-cozy-cold-sm.webp?v=b0025395",
+          "year": "Dec 2021",
+          "caption": "Cosy in the cold"
+        },
+        {
+          "src": "story/img/adv-8-himachali.webp?v=7cb98aea",
+          "thumb": "story/img/adv-8-himachali-sm.webp?v=501032c1",
+          "year": "Dec 2021",
+          "caption": "Dressed like a local in the Himalayan snow"
+        },
+        {
+          "src": "story/img/adv-9-first-snow.webp?v=3b43d9cd",
+          "thumb": "story/img/adv-9-first-snow-sm.webp?v=de568e74",
+          "year": "Dec 2021",
+          "caption": "Snow, together"
+        },
+        {
+          "src": "story/img/adv-10-snowballs.webp?v=401b44d6",
+          "thumb": "story/img/adv-10-snowballs-sm.webp?v=e4b21718",
+          "year": "Dec 2021",
+          "caption": "Snowballs and frozen fingers"
+        },
+        {
+          "src": "story/img/adv-11-hammock.webp?v=5675a834",
+          "thumb": "story/img/adv-11-hammock-sm.webp?v=7eb12556",
+          "year": "Dec 2021",
+          "caption": "Hammock breaks between adventures"
+        },
+        {
+          "src": "story/img/adv-12-balloon.webp?v=b54bde3f",
+          "thumb": "story/img/adv-12-balloon-sm.webp?v=66d2b16a",
+          "year": "Dec 2021",
+          "caption": "A hot-air balloon over the valley"
+        },
+        {
+          "src": "story/img/adv-13-new-bike.webp?v=1a30b93f",
+          "thumb": "story/img/adv-13-new-bike-sm.webp?v=3b9bd2b4",
+          "year": "2022",
+          "caption": "New bike, new thrills"
+        },
+        {
+          "src": "story/img/adv-14-boat-ride.webp?v=b6f607c8",
+          "thumb": "story/img/adv-14-boat-ride-sm.webp?v=14778ef6",
+          "year": "Apr 2025",
+          "caption": "Boat rides and windswept hair"
+        },
+        {
+          "src": "story/img/adv-15-everyday-fun.webp?v=65000452",
+          "thumb": "story/img/adv-15-everyday-fun-sm.webp?v=8815e9ba",
+          "year": "Apr 2025",
+          "caption": "Finding fun in the everyday"
+        },
+        {
+          "src": "story/img/adv-16-darjeeling.webp?v=30df6761",
+          "thumb": "story/img/adv-16-darjeeling-sm.webp?v=255a9c17",
+          "year": "Aug 2025",
+          "caption": "Darjeeling, in the clouds"
+        },
+        {
+          "src": "story/img/adv-17-bunny-ears.webp?v=79c98da6",
+          "thumb": "story/img/adv-17-bunny-ears-sm.webp?v=285705d7",
+          "year": "Aug 2025",
+          "caption": "Bunny ears that pop up: fun in the mundane",
+          "video": "story/img/adv-17-bunny-ears.mp4?v=a62ec3cb"
+        },
+        {
+          "src": "story/img/adv-18-horse-ride.webp?v=c568a7c0",
+          "thumb": "story/img/adv-18-horse-ride-sm.webp?v=63fd7a2b",
+          "year": "",
+          "caption": "Riding off to the next adventure"
+        }
+      ],
+      "guess": {
+        "q": "Where was their first trip together?",
+        "opts": [
+          "Manali",
+          "Goa",
+          "Darjeeling"
+        ],
+        "a": 1,
+        "why": "Goa, December 2019, with a scooter to explore it."
+      }
+    },
+    {
+      "key": "celebrate",
+      "label": "Holding on",
+      "title": "Holding on & celebrating",
+      "text": "Through every season they kept holding on: one leading the other by the hand, fingers laced across café tables, never letting go when it mattered. And they never missed a reason to celebrate: diyas and Diwali lights, and birthdays buried in balloons.",
+      "photos": [
+        {
+          "src": "story/img/cel-5-leading-the-way.webp?v=09516a20",
+          "thumb": "story/img/cel-5-leading-the-way-sm.webp?v=4c445ed7",
+          "year": "Oct 2019",
+          "caption": "Hold my hand, I’ll lead the way"
+        },
+        {
+          "src": "story/img/cel-6-coffee-for-two.webp?v=e3f6435e",
+          "thumb": "story/img/cel-6-coffee-for-two-sm.webp?v=74bd3cb4",
+          "year": "Oct 2019",
+          "caption": "Coffee for two, hands held across the table"
+        },
+        {
+          "src": "story/img/cel-1-diwali-2023.webp?v=69225831",
+          "thumb": "story/img/cel-1-diwali-2023-sm.webp?v=85aad940",
+          "year": "Nov 2023",
+          "caption": "Lighting diyas, lighting up the home"
+        },
+        {
+          "src": "story/img/cel-2-birthday.webp?v=5994ba41",
+          "thumb": "story/img/cel-2-birthday-sm.webp?v=bd55a2d0",
+          "year": "Sep 2025",
+          "caption": "Birthday surprises, balloons and cake"
+        },
+        {
+          "src": "story/img/cel-8-among-balloons.webp?v=a01fd008",
+          "thumb": "story/img/cel-8-among-balloons-sm.webp?v=020388e6",
+          "year": "Sep 2025",
+          "caption": "…and the night ended among the balloons"
+        },
+        {
+          "src": "story/img/cel-3-diwali-2025.webp?v=721c261c",
+          "thumb": "story/img/cel-3-diwali-2025-sm.webp?v=030ab3d1",
+          "year": "Oct 2025",
+          "caption": "Diwali lights, marigolds and rangoli at the door"
+        }
+      ],
+      "guess": {
+        "q": "Which festival lights up this chapter twice?",
+        "opts": [
+          "Holi",
+          "Diwali",
+          "Christmas"
+        ],
+        "a": 1,
+        "why": "Diwali, in 2023 and again in 2025."
+      }
+    },
+    {
+      "key": "proposal",
+      "label": "The proposal",
+      "title": "The proposal",
+      "when": "18 Oct 2026",
+      "text": "18 October 2026, a hilltop rooftop wrapped in evening mist. A heart of roses, candles, balloons and a glowing sign asking the only question that mattered. Sasank went down on one knee, Debapriya laughed and said yes, and the evening turned into sparklers, slow dances and a ring that made it official.",
+      "photos": [
+        {
+          "src": "story/img/prop-1-setup.webp?v=0b7c0a0a",
+          "thumb": "story/img/prop-1-setup-sm.webp?v=5bc1f777",
+          "year": "",
+          "caption": "A hilltop at sunset, a heart of roses, and one question waiting"
+        },
+        {
+          "src": "story/img/prop-10-reel.webp?v=78bddf25",
+          "thumb": "story/img/prop-10-reel-sm.webp?v=faa1e342",
+          "video": "story/img/prop-10-reel.mp4?v=2a0dfab1",
+          "year": "",
+          "caption": "Watch it happen: blindfolded up the stairs, to a question and a yes"
+        },
+        {
+          "src": "story/img/prop-2-one-knee.webp?v=2121cf74",
+          "thumb": "story/img/prop-2-one-knee-sm.webp?v=ea07246b",
+          "year": "",
+          "caption": "On one knee: “Will you marry me?”"
+        },
+        {
+          "src": "story/img/prop-3-she-said-yes.webp?v=b7a1a11f",
+          "thumb": "story/img/prop-3-she-said-yes-sm.webp?v=0840027c",
+          "year": "",
+          "caption": "She said yes, and they danced"
+        },
+        {
+          "src": "story/img/prop-4-hand-in-hand.webp?v=8b0318b4",
+          "thumb": "story/img/prop-4-hand-in-hand-sm.webp?v=c0f9b56e",
+          "year": "",
+          "caption": "Hand in hand, forever begins"
+        },
+        {
+          "src": "story/img/prop-5-the-question.webp?v=c1851916",
+          "thumb": "story/img/prop-5-the-question-sm.webp?v=9d619d2a",
+          "year": "",
+          "caption": "The question that changed everything"
+        },
+        {
+          "src": "story/img/prop-6-sparklers.webp?v=410e0056",
+          "thumb": "story/img/prop-6-sparklers-sm.webp?v=654e77e0",
+          "year": "",
+          "caption": "Sparklers, laughter and a little twirl"
+        },
+        {
+          "src": "story/img/prop-7-wrapped-in-yes.webp?v=a01fe6e9",
+          "thumb": "story/img/prop-7-wrapped-in-yes-sm.webp?v=dd154ede",
+          "year": "",
+          "caption": "Wrapped up in a yes"
+        },
+        {
+          "src": "story/img/prop-8-the-ring.webp?v=f87ac1b3",
+          "thumb": "story/img/prop-8-the-ring-sm.webp?v=95f9d833",
+          "year": "",
+          "caption": "The ring, the hand, the promise"
+        },
+        {
+          "src": "story/img/prop-9-glowing.webp?v=96988ca7",
+          "thumb": "story/img/prop-9-glowing-sm.webp?v=0efd32c9",
+          "year": "",
+          "caption": "Still glowing, long after the yes"
+        }
+      ],
+      "guess": {
+        "q": "How did she arrive at the proposal?",
+        "opts": [
+          "Blindfolded",
+          "On a horse",
+          "By boat"
+        ],
+        "a": 0,
+        "why": "Blindfolded, up the stairs, to a heart of roses."
+      }
+    },
+    {
+      "key": "engage",
+      "label": "Engagement",
+      "title": "Engagement",
+      "sub": "Beginning of forever",
+      "when": "29 Nov 2026",
+      "text": "29 November 2026, the Nirbandha. Surrounded by both families, flowers and fairy lights, they made it official. Sasank went down on one knee once more, Debapriya slipped a ring onto his finger, everyone cheered over an “Engaged” cake, and the beginning of forever finally had a date.",
+      "photos": [
+        {
+          "src": "story/img/eng-1-walking-in.webp?v=eb743df1",
+          "thumb": "story/img/eng-1-walking-in-sm.webp?v=f1243a1f",
+          "year": "",
+          "caption": "Walking in, surrounded by family"
+        },
+        {
+          "src": "story/img/eng-2-one-knee.webp?v=afa10511",
+          "thumb": "story/img/eng-2-one-knee-sm.webp?v=6f4a60fc",
+          "year": "",
+          "caption": "Down on one knee again, this time in front of everyone"
+        },
+        {
+          "src": "story/img/eng-3-her-turn.webp?v=e07bb7c1",
+          "thumb": "story/img/eng-3-her-turn-sm.webp?v=7e67dd53",
+          "year": "",
+          "caption": "And then she put a ring on him"
+        },
+        {
+          "src": "story/img/eng-4-engaged-cake.webp?v=fabb13ff",
+          "thumb": "story/img/eng-4-engaged-cake-sm.webp?v=2f0e96a2",
+          "year": "",
+          "caption": "Engaged! Cake with the families"
+        },
+        {
+          "src": "story/img/eng-5-two-rings.webp?v=cccefad4",
+          "thumb": "story/img/eng-5-two-rings-sm.webp?v=696fe3a2",
+          "year": "",
+          "caption": "Two rings, one heart"
+        },
+        {
+          "src": "story/img/eng-6-promise.webp?v=da37f505",
+          "thumb": "story/img/eng-6-promise-sm.webp?v=39ff1468",
+          "year": "",
+          "caption": "A ring, a hug, a promise sealed"
+        },
+        {
+          "src": "story/img/eng-7-initials.webp?v=133faa9a",
+          "thumb": "story/img/eng-7-initials-sm.webp?v=93431969",
+          "year": "",
+          "caption": "Their initials in mehendi, both rings in her palm"
+        },
+        {
+          "src": "story/img/eng-8-old-tree.webp?v=deca8977",
+          "thumb": "story/img/eng-8-old-tree-sm.webp?v=f564ab0c",
+          "year": "",
+          "caption": "Under the old tree, ready for forever"
+        }
+      ],
+      "guess": {
+        "q": "When was the Nirbandha (engagement)?",
+        "opts": [
+          "18 Oct 2026",
+          "29 Nov 2026",
+          "1 Jan 2027"
+        ],
+        "a": 1,
+        "why": "29 November 2026. 18 October was the proposal."
+      }
+    },
+    {
+      "key": "prewed",
+      "label": "Pre-wedding",
+      "title": "Pre-wedding moments",
+      "sub": "Counting down together",
+      "upcoming": true,
+      "text": "The pre-wedding shoot, the shopping, the planning and all the little moments before the big day. Photos coming soon.",
+      "placeholders": [
+        "Pre-wedding shoot",
+        "Getting ready",
+        "Planning together",
+        "Countdown"
+      ],
+      "photos": [],
+      "guess": {
+        "q": "Where is the wedding?",
+        "opts": [
+          "Goa",
+          "Puri",
+          "Darjeeling"
+        ],
+        "a": 1,
+        "why": "Puri, by the sea, with the reception in Bhubaneswar."
+      }
+    },
+    {
+      "key": "marriage",
+      "label": "Marriage",
+      "title": "Marriage",
+      "sub": "Photos appear as they happen",
+      "when": "28 – 31 Jan 2027",
+      "upcoming": true,
+      "text": "Haldi, Sangeet, the Hata Ganthi by the sea and the reception. We'll add the photos here as each moment happens.",
+      "placeholders": [
+        "Haldi",
+        "Mehendi & Sangeet",
+        "Baranugaman",
+        "Hata Ganthi",
+        "Reception"
+      ],
+      "photos": [],
+      "guess": {
+        "q": "How many steps in the Saptapadi?",
+        "opts": [
+          "5",
+          "7",
+          "9"
+        ],
+        "a": 1,
+        "why": "Seven steps, seven vows."
+      },
+      "soon": "The wedding photos will appear here as each moment happens: Haldi, Mehendi, Sangeet, the wedding and the reception."
     }
-   ]
-  },
-  {
-   "key": "grow",
-   "label": "Growing up",
-   "title": "Growing up together",
-   "draft": true,
-   "text": "Long conversations, small discoveries, growing up side by side. Story coming soon.",
-   "photos": [
-    {
-     "src": "img/bhubaneswar.webp",
-     "caption": "Sample · learning each other, one day at a time",
-     "sample": true,
-     "year": 2015
-    },
-    {
-     "src": "img/puri-boats.webp",
-     "caption": "Sample · growing up side by side",
-     "sample": true,
-     "year": 2016
-    },
-    {
-     "src": "img/konark.webp",
-     "caption": "Sample · always in each other’s corner",
-     "sample": true,
-     "year": 2017
-    },
-    {
-     "src": "img/puri-sunrise.webp",
-     "caption": "Sample · little wins, together",
-     "sample": true,
-     "year": 2018
-    }
-   ]
-  },
-  {
-   "key": "hard",
-   "label": "Hard times",
-   "title": "Hard times",
-   "draft": true,
-   "text": "The fights, the distance, the days that tested us. Story coming soon.",
-   "photos": [
-    {
-     "src": "img/puri-sunrise.webp",
-     "caption": "Sample · we held on, even then",
-     "sample": true,
-     "year": 2019
-    },
-    {
-     "src": "img/bhubaneswar.webp",
-     "caption": "Sample · stronger on the other side",
-     "sample": true,
-     "year": 2020
-    }
-   ]
-  },
-  {
-   "key": "love",
-   "label": "Loving",
-   "title": "Loving",
-   "draft": true,
-   "text": "Story coming soon.",
-   "photos": [
-    {
-     "src": "img/hata-ganthi.webp",
-     "caption": "Sample · the way you look at me",
-     "sample": true,
-     "year": 2016
-    },
-    {
-     "src": "img/puri-boats.webp",
-     "caption": "Sample · home is wherever you are",
-     "sample": true,
-     "year": 2021
-    },
-    {
-     "src": "img/konark.webp",
-     "caption": "Sample · still my favourite person",
-     "sample": true,
-     "year": 2023
-    }
-   ]
-  },
-  {
-   "key": "adventure",
-   "label": "Adventures",
-   "title": "Adventures",
-   "draft": true,
-   "text": "Trips, road journeys and the places we found together. Story coming soon.",
-   "photos": [
-    {
-     "src": "img/puri-boats.webp",
-     "caption": "Sample · chasing sunrises",
-     "sample": true,
-     "year": 2018
-    },
-    {
-     "src": "img/konark.webp",
-     "caption": "Sample · getting lost, on purpose",
-     "sample": true,
-     "year": 2021
-    },
-    {
-     "src": "img/bhubaneswar.webp",
-     "caption": "Sample · new places, same us",
-     "sample": true,
-     "year": 2022
-    },
-    {
-     "src": "img/puri-sunrise.webp",
-     "caption": "Sample · the long way round",
-     "sample": true,
-     "year": 2024
-    }
-   ]
-  },
-  {
-   "key": "celebrate",
-   "label": "Celebrating",
-   "title": "Celebrating",
-   "draft": true,
-   "text": "Birthdays, trips and the good days. Story coming soon.",
-   "photos": [
-    {
-     "src": "img/puri-boats.webp",
-     "caption": "Sample · every reason to celebrate",
-     "sample": true,
-     "year": 2017
-    },
-    {
-     "src": "img/puri-sunrise.webp",
-     "caption": "Sample · birthdays, always together",
-     "sample": true,
-     "year": 2019
-    },
-    {
-     "src": "img/bhubaneswar.webp",
-     "caption": "Sample · laughing till it hurts",
-     "sample": true,
-     "year": 2022
-    },
-    {
-     "src": "img/konark.webp",
-     "caption": "Sample · our people, our joy",
-     "sample": true,
-     "year": 2024
-    },
-    {
-     "src": "img/hata-ganthi.webp",
-     "caption": "Sample · the best kind of noise",
-     "sample": true,
-     "year": 2025
-    }
-   ]
-  },
-  {
-   "key": "holding",
-   "label": "Holding on",
-   "title": "Still holding on to each other",
-   "draft": true,
-   "text": "Story coming soon.",
-   "photos": [
-    {
-     "src": "img/konark.webp",
-     "caption": "Sample · ten years and still holding on",
-     "sample": true,
-     "year": 2023
-    },
-    {
-     "src": "img/puri-sunrise.webp",
-     "caption": "Sample · through everything, together",
-     "sample": true,
-     "year": 2025
-    }
-   ]
-  },
-  {
-   "key": "engage",
-   "label": "Engagement",
-   "title": "Engagement",
-   "sub": "Beginning of forever",
-   "when": "29 Nov 2026",
-   "text": "Our families made it official with the Nirbandha.",
-   "photos": [
-    {
-     "src": "img/hata-ganthi.webp",
-     "caption": "Sample · replace with Nirbandha photos",
-     "sample": true
-    }
-   ]
-  },
-  {
-   "key": "prewed",
-   "label": "Pre-wedding",
-   "title": "Pre-wedding moments",
-   "sub": "Counting down together",
-   "upcoming": true,
-   "text": "The pre-wedding shoot, the shopping, the planning and all the little moments before the big day. Photos coming soon.",
-   "placeholders": [
-    "Pre-wedding shoot",
-    "Getting ready",
-    "Planning together",
-    "Countdown"
-   ],
-   "photos": []
-  },
-  {
-   "key": "marriage",
-   "label": "Marriage",
-   "title": "Marriage",
-   "sub": "Photos appear as they happen",
-   "when": "28 – 31 Jan 2027",
-   "upcoming": true,
-   "text": "Haldi, Sangeet, the Hata Ganthi by the sea and the reception. We'll add the photos here as each moment happens.",
-   "placeholders": [
-    "Haldi",
-    "Mehendi & Sangeet",
-    "Baranugaman",
-    "Hata Ganthi",
-    "Reception"
-   ],
-   "photos": []
-  }
- ]
+  ]
 }
