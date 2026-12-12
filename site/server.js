@@ -347,12 +347,37 @@ const MIME = {
   '.mp4': 'video/mp4', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.pdf': 'application/pdf',
 };
 const gzCache = new Map();
+/* cache-busting: the page links its CSS/JS as /app.js?v=<hash of the file>, so browsers and
+   Cloudflare fetch fresh files after every deploy instead of an old cached copy */
+const BUSTED = ['/styles.css', '/app.js', '/rituals-art.js'];
+const verCache = new Map();
+function assetVersion(rel) {
+  const f = path.join(ROOT, rel); let st; try { st = fs.statSync(f); } catch { return ''; }
+  const key = st.size + ':' + st.mtimeMs, c = verCache.get(rel);
+  if (c && c.key === key) return c.v;
+  const v = crypto.createHash('sha1').update(fs.readFileSync(f)).digest('hex').slice(0, 10);
+  verCache.set(rel, { key, v }); return v;
+}
+function serveIndex(req, res, file) {
+  let html; try { html = fs.readFileSync(file, 'utf8'); } catch { return send(res, 404, 'Not found'); }
+  for (const a of BUSTED) html = html.split(`"${a}"`).join(`"${a}?v=${assetVersion(a)}"`);
+  const etag = '"' + crypto.createHash('sha1').update(html).digest('hex').slice(0, 16) + '"';
+  const headers = { 'Content-Type': 'text/html; charset=utf-8', ETag: etag, 'Cache-Control': 'no-cache', Vary: 'Accept-Encoding' };
+  if (req.headers['if-none-match'] === etag) return send(res, 304, '', headers);
+  const ae = String(req.headers['accept-encoding'] || ''), enc = /\bbr\b/.test(ae) ? 'br' : /\bgzip\b/.test(ae) ? 'gzip' : null;
+  if (!enc) return send(res, 200, req.method === 'HEAD' ? '' : html, headers);
+  const key = enc + ':index:' + etag; let c = gzCache.get(key);
+  if (!c) { const raw = Buffer.from(html); c = { buf: enc === 'br' ? zlib.brotliCompressSync(raw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 } }) : zlib.gzipSync(raw, { level: 9 }) }; gzCache.set(key, c); }
+  send(res, 200, req.method === 'HEAD' ? '' : c.buf, { ...headers, 'Content-Encoding': enc, 'Content-Length': c.buf.length });
+}
+
 function serveStatic(req, res, url) {
   let rel;
   try { rel = decodeURIComponent(url.pathname); } catch { return send(res, 400, 'Bad request'); }
   if (rel.endsWith('/')) rel += 'index.html';
   const file = path.join(ROOT, path.normalize(rel));
   if (!file.startsWith(ROOT + path.sep)) return send(res, 403, 'Forbidden');
+  if (file === path.join(ROOT, 'index.html')) return serveIndex(req, res, file);
   fs.stat(file, (err, st) => {
     if (err || !st.isFile()) return send(res, 404, 'Not found', { 'Content-Type': 'text/plain' });
     const ext = path.extname(file).toLowerCase();
