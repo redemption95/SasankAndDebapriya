@@ -220,7 +220,7 @@ async function apiQuizSubmit(req, res) {
 function apiLeaderboard(req, res) {
   const rows = scores.rows.filter(r => !r.hidden);
   const teams = Object.fromEntries(TEAMS.map(t => { const r = rows.filter(x => x.team === t); return [t, { players: r.length, score: r.reduce((s, x) => s + x.score, 0) }]; }));
-  const top = rows.slice().sort((a, b) => b.score - a.score).slice(0, 10).map(r => ({ name: r.name, team: r.team, score: r.score, correct: r.correct, total: r.total }));
+  const top = rows.slice().sort((a, b) => b.score - a.score).slice(0, 200).map(r => ({ name: r.name, team: r.team, score: r.score, correct: r.correct, total: r.total }));
   json(res, 200, { teams, top, players: rows.length });
 }
 

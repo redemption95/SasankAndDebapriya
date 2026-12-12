@@ -543,6 +543,8 @@ function makeBoat(w, isNew) {
   el.classList.add('ln' + li);
   sea.appendChild(el);
   const bt = { el, w: el.offsetWidth, x: 0, lane: li };
+  // long wishes are cut to a few lines: mark them so a "more" hint shows
+  requestAnimationFrame(() => { const sp = el.querySelector('.tag span'); if (sp && sp.scrollHeight > sp.clientHeight + 2) el.classList.add('long'); });
   const L = lanes[li];
   if (isNew) bt.x = Math.min(seaW * .5 - bt.w / 2, (L.length ? Math.min(...L.map(b => b.x)) : seaW) - bt.w - GAP);
   else bt.x = L.length ? Math.min(...L.map(b => b.x)) - bt.w - GAP : seaW * (.08 + li * .22);
@@ -561,16 +563,30 @@ function spread() {
     L.forEach(b => { if (b.x < -b.w) { const maxX = Math.max(...L.map(o => o.x)); const maxB = L.find(o => o.x === maxX); if (maxX + maxB.w + GAP < seaW * 1.6) b.x = maxX + maxB.w + GAP; } });
   });
 }
-let seaLast = 0, running = false;
+let seaLast = 0, running = false, seaBoost = 0, seaHolding = false;
+function wrapBack(L) {
+  for (let n = 0; n < L.length; n++) {
+    const left = L.reduce((a, b) => (b.x < a.x ? b : a)), right = L.reduce((a, b) => (b.x > a.x ? b : a));
+    if (left === right || left.x + left.w > -40) return;
+    const room = right.x + right.w + GAP; if (room > seaW + 20) return;
+    if (left.open) { left.open = false; left.el.classList.remove('open'); }
+    left.x = Math.max(room, seaW + 20);
+  }
+}
 function seaTick(t) {
   const dt = Math.min(.05, (t - seaLast) / 1000 || 0); seaLast = t;
   lanes.forEach((L, i) => {
+    if (seaHolding) { L.forEach(b => { b.el.style.transform = `translate3d(${b.x.toFixed(1)}px,-100%,0)`; }); return; } // finger on the sea: boats wait and follow it
+    if (L.some(b => b.held)) return; // a stopped boat holds its lane, so nothing bumps into it
     for (const b of L) {
-      b.x += SPEED[i] * dt;
+      b.x += (SPEED[i] + seaBoost) * dt;
+      if (b.x > seaW + 30 && b.open) { b.open = false; b.el.classList.remove('open'); } // closes as it sails off
       if (b.x > seaW + 30) { const minX = Math.min(...L.map(o => o.x)); b.x = Math.min(-b.w - 10, minX - b.w - GAP); }
       b.el.style.transform = `translate3d(${b.x.toFixed(1)}px,-100%,0)`;
     }
+    if (SPEED[i] + seaBoost < 0) wrapBack(L);
   });
+  seaBoost *= Math.pow(0.25, dt); if (Math.abs(seaBoost) < 1) seaBoost = 0; // the push fades back to a gentle sail
   if (running) requestAnimationFrame(seaTick);
 }
 const seaIO = new IntersectionObserver(es => es.forEach(e => {
@@ -578,6 +594,39 @@ const seaIO = new IntersectionObserver(es => es.forEach(e => {
   if (go && !running) { running = true; seaLast = performance.now(); requestAnimationFrame(seaTick); } else if (!go) running = false;
 }), { rootMargin: '100px' });
 seaIO.observe(sea);
+// swipe/drag the sea to push the boats along faster (vertical drags still scroll the page)
+{
+  let sx = 0, sy = 0, lx = 0, lt = 0, v = 0, dragging = false, decided = false, id = null;
+  sea.addEventListener('dragstart', e => e.preventDefault()); // no native image drag stealing the gesture
+  sea.addEventListener('pointerdown', e => { try { sea.setPointerCapture(e.pointerId); } catch {} id = e.pointerId; sx = lx = e.clientX; sy = e.clientY; lt = performance.now(); v = 0; dragging = true; decided = false; seaHolding = true; seaBoost = 0; });
+  sea.addEventListener('pointermove', e => {
+    if (!dragging || e.pointerId !== id) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!decided) { if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; decided = true; if (Math.abs(dy) > Math.abs(dx)) { dragging = false; seaHolding = false; return; } sea.classList.add('dragging'); }
+    const now = performance.now(), step = e.clientX - lx;
+    lanes.forEach(L => { if (L.some(b => b.held)) return; L.forEach(b => { b.x += step; }); if (step < 0) wrapBack(L); }); // follow the finger, both ways
+    v = step / Math.max(1, now - lt) * 1000; lx = e.clientX; lt = now;
+  });
+  const end = e => {
+    if (e.pointerId === id) seaHolding = false;
+    if (!dragging || e.pointerId !== id) return; dragging = false; sea.classList.remove('dragging');
+    if (decided) seaBoost = Math.max(-450, Math.min(550, v * 0.7));              // fling: keep gliding, then ease back
+    if (decided) sea.dataset.dragged = performance.now();
+  };
+  sea.addEventListener('pointerup', end); sea.addEventListener('pointercancel', end);
+}
+// tap a wish to read all of it (its lane pauses); tap it again, or anywhere else on the sea, to close
+function closeWish() { lanes.flat().forEach(b => { if (b.open) { b.open = false; b.held = false; b.el.classList.remove('open', 'held'); } }); }
+sea.addEventListener('click', e => {
+  if (performance.now() - (+sea.dataset.dragged || 0) < 300) return;
+  // the sea captures the finger, so find the boat under it directly
+  const el = document.elementsFromPoint(e.clientX, e.clientY).map(n => n.closest && n.closest('.boat')).find(Boolean) || null;
+  const bt = el && lanes.flat().find(b => b.el === el);
+  const wasOpen = bt?.open;
+  closeWish();
+  if (bt && !wasOpen && el.classList.contains('long')) { bt.open = true; el.classList.add('open'); } // long wish: opens and keeps sailing; only holding stops boats
+});
+document.addEventListener('click', e => { if (!e.target.closest('#sea')) closeWish(); });
 paintLanes();
 { let t, w0 = innerWidth; addEventListener('resize', () => { if (innerWidth === w0) return; w0 = innerWidth; clearTimeout(t); t = setTimeout(paintLanes, 200); }); }
 // all wishes also run along a slim ticker under the sea
@@ -709,7 +758,11 @@ const HOTEL = 'Hotel Golden Palace Rivera, Marine Drive Road, Puri, Odisha', RCC
     $('#lbPlayers').textContent = `${d.players} playing`;
     const share = tot ? B.score / tot : .5;
     $('#board').style.setProperty('--share', share);
-    $('#lbTop').innerHTML = d.top.length ? d.top.map((p, i) => `<li class="${p.team}"><span class="rk">${['🥇', '🥈', '🥉'][i] || i + 1}</span><b>${esc(p.name)}</b><em>${p.team === 'bride' ? 'Bride' : 'Groom'}</em><span class="sc">${p.score}</span></li>`).join('') : '<li class="empty">Be the first to play!</li>';
+    $('#lbTop').innerHTML = d.top.length ? d.top.map((p, i) => `<li class="${p.team}${i >= 5 ? ' lb-more' : ''}"><span class="rk">${['🥇', '🥈', '🥉'][i] || i + 1}</span><b>${esc(p.name)}</b><em>${p.team === 'bride' ? 'Bride' : 'Groom'}</em><span class="sc">${p.score}</span></li>`).join('') : '<li class="empty">Be the first to play!</li>';
+    { const btn = $('#lbAll'), list = $('#lbTop'), extra = Math.max(0, d.top.length - 5);
+      btn.hidden = !extra;
+      const paint = () => { btn.textContent = list.classList.contains('all') ? 'Show top 5' : `Show all (${d.top.length})`; };
+      btn.onclick = () => { list.classList.toggle('all'); paint(); }; paint(); }
   }
   loadBoard();
   const boardIO = new IntersectionObserver(es => { if (es[0].isIntersecting) loadBoard(); });
@@ -910,6 +963,8 @@ if (P.has('debug')) {
       setTimeout(wcTick, 1000 - Date.now() % 1000);
     };
     wcTick();
+    // a tap icon that keeps tapping on "Open invitation" until the guest opens it
+    { const tip = document.createElement('span'); tip.className = 'wc-tap'; tip.textContent = '\u{1F448}'; tip.setAttribute('aria-hidden', 'true'); $('#wcOpen').appendChild(tip); }
     // no scrolling or rubber-banding while the cover is up
     const block = e => { if (e.cancelable) e.preventDefault(); };
     ['touchmove', 'wheel'].forEach(t => w.addEventListener(t, block, { passive: false }));
@@ -938,6 +993,6 @@ if (P.has('debug')) {
     box.appendChild(tip);
     tip.addEventListener('animationend', () => tip.remove());
   }), { threshold: 0.8 });
-  const watch = () => $$('.pic:has(img), #stRings .st-ring .av').forEach(el => { if (!el.dataset.tapWatched) { el.dataset.tapWatched = 1; io.observe(el); } });
+  const watch = () => $$('.pic:has(img), #stRings .st-ring:first-child .av').forEach(el => { if (!el.dataset.tapWatched) { el.dataset.tapWatched = 1; io.observe(el); } });
   watch(); setTimeout(watch, 1500); setTimeout(watch, 4000); // story circles arrive after the story data loads
 }

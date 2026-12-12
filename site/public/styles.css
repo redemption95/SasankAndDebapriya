@@ -2009,3 +2009,57 @@ body.sp-cubing::before{content:"";position:fixed;inset:0;background:#000;z-index
   47%{transform:translate(-50%,-50%) scale(.82)} 54%{transform:translate(-50%,-50%) scale(1)}
   69%{transform:translate(-50%,-50%) scale(.82)} 76%{opacity:1;transform:translate(-50%,-50%) scale(1)}
   100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+
+/* wishes: tap a boat to read the whole message */
+.boat .tag{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.boat.long .tag::after{content:"more \25BE";display:block;margin-top:3px;font:700 10.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.boat.open{z-index:40!important}
+.boat.open .tag{--tw:min(300px,82vw);box-shadow:0 18px 36px -12px rgba(0,0,0,.55),0 0 0 2px var(--gold)}
+.boat.open .tag span{-webkit-line-clamp:unset;display:block;max-height:46vh;overflow:auto}
+.boat.open.long .tag::after{content:"close \25B4"}
+.boat.open .boat-in{animation-play-state:paused}
+.boat.long .tag::after{position:static;transform:none;width:auto;height:auto;margin:3px 0 0;background:none;left:auto;bottom:auto}
+.boat.open .tag span{display:block}
+/* leaderboard: top 5, then "Show all" */
+.lb-top li.lb-more{display:none}
+.lb-top.all li.lb-more{display:flex}
+.lb-all{display:block;margin:10px auto 0;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--maroon);font:700 13.5px var(--sans);cursor:pointer}
+.lb-all[hidden]{display:none}
+.wc-open{position:relative}.wc-tap{left:82%;top:78%;font-size:30px}
+.wc-tap{position:absolute;left:82%;top:78%;font-size:30px;line-height:1;pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35));transform:translate(-50%,-50%);animation:wcTapIn .5s ease 1.4s both,wcTapLoop 1.4s ease-in-out 1.9s infinite}
+@keyframes wcTapIn{from{opacity:0;transform:translate(-30%,-10%) scale(.5)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes wcTapLoop{0%,60%,100%{transform:translate(-50%,-50%) scale(1)}20%{transform:translate(-50%,-50%) scale(.8)}40%{transform:translate(-50%,-50%) scale(1)}}
+@media (prefers-reduced-motion:reduce){ .wc-tap{animation:wcTapIn .5s ease 1.4s both} }
+
+/* swipe the sea */
+.sea{touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.sea.dragging{cursor:grabbing}
+.sea-hint{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:30;background:rgba(255,253,249,.92);color:var(--maroon);font:700 12.5px var(--sans);letter-spacing:.04em;padding:7px 14px;border-radius:999px;box-shadow:0 8px 20px -10px rgba(0,0,0,.4);white-space:nowrap;pointer-events:none;transition:opacity .5s}
+.sea-hint i{font-style:normal;display:inline-block;margin-left:4px;color:var(--red);animation:stNudge 1.3s ease-in-out infinite}
+.sea-hint.done{opacity:0}
+.boat .tag{cursor:default}.boat.long .tag{cursor:pointer}
+.boat.open .boat-in{animation-play-state:running}
+/* Open invitation: the finger glides in from the side, presses the button, slides back, repeats */
+.wc-tap{left:74%;top:70%;animation:wcTapIn .5s ease 1.4s both,wcTapGlide 2.2s cubic-bezier(.4,0,.2,1) 1.9s infinite}
+@keyframes wcTapGlide{
+  0%{transform:translate(calc(-50% + 46px),calc(-50% + 34px)) scale(1);opacity:.35}
+  35%{transform:translate(-50%,-50%) scale(1);opacity:1}
+  47%{transform:translate(-50%,-50%) scale(.78)}
+  58%{transform:translate(-50%,-50%) scale(1);opacity:1}
+  85%,100%{transform:translate(calc(-50% + 46px),calc(-50% + 34px)) scale(1);opacity:.35}}
+@media (prefers-reduced-motion:reduce){ .wc-tap{animation:wcTapIn .5s ease 1.4s both} }
+/* finger comes in from the right side, level with the button, and presses it */
+.wc-open{overflow:visible}
+.wc-tap{left:100%;top:50%;animation:wcTapIn .5s ease 1.4s both,wcTapSide 2s cubic-bezier(.4,0,.2,1) 1.9s infinite}
+@keyframes wcTapSide{
+  0%{transform:translate(34px,-50%) scale(1);opacity:.4}
+  35%{transform:translate(-6px,-50%) scale(1);opacity:1}
+  47%{transform:translate(-10px,-50%) scale(.82)}
+  58%{transform:translate(-6px,-50%) scale(1);opacity:1}
+  85%,100%{transform:translate(34px,-50%) scale(1);opacity:.4}}
+@keyframes wcTapIn{from{opacity:0}to{opacity:1}}
+.boat .tag{cursor:pointer}.boat.held .tag{box-shadow:0 14px 26px -14px rgba(0,0,0,.5),0 0 0 2px var(--gold)}.boat.held .boat-in{animation-play-state:paused}
+.sea-hint{font-size:11.5px;padding:7px 12px}
+.sea-hint i{margin:0 4px 0 0;animation:seaSway 1.6s ease-in-out infinite}@keyframes seaSway{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+.sea img{-webkit-user-drag:none;user-drag:none}
+.sea-hint{position:static;transform:none;display:table;margin:4px auto 10px;box-shadow:none;border:1px solid var(--line);background:var(--paper)}
