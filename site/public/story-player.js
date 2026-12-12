@@ -183,8 +183,11 @@
   // whole screen is live: left 30% back, right 30% next, middle = whole photo. Hold = whole photo while held.
   function bindInput() {
     let sx = 0, sy = 0, down = false, holdT = 0, held = false, pid = null;
+    const CLEAN_MS = 3500; let cleanT = 0;
+    const unclean = () => { clearTimeout(cleanT); if (el.classList.contains('sp-clean')) { el.classList.remove('sp-clean'); setPaused(false); } };
     el.addEventListener('pointerdown', e => {
       if (e.target.closest('button') || down) return;
+      clearTimeout(cleanT);
       down = true; held = false; pid = e.pointerId; sx = e.clientX; sy = e.clientY;
       try { el.setPointerCapture(pid); } catch {}
       holdT = setTimeout(() => { held = true; setPaused(true); el.classList.add('sp-clean'); }, 300);
@@ -200,10 +203,10 @@
       if (!opts.chapters && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : prev(); return; }
       if (dy > 90 && dy > Math.abs(dx)) { close(); return; }
       if (Math.abs(dx) > 12 || Math.abs(dy) > 12) return;
-      if (el.classList.contains('sp-clean')) { el.classList.remove('sp-clean'); setPaused(false); return; }
+      if (el.classList.contains('sp-clean')) { unclean(); return; }
       const x = sx / innerWidth;
       if (x < .3) prev(); else if (x > .7) next();
-      else if (cur().type === 'photo') { el.classList.add('sp-clean'); setPaused(true); }
+      else if (cur().type === 'photo') { el.classList.add('sp-clean'); setPaused(true); cleanT = setTimeout(unclean, CLEAN_MS); } // a quick look, then the story carries on
     };
     el.addEventListener('pointerup', e => end(e, false));
     el.addEventListener('pointercancel', e => end(e, true));
