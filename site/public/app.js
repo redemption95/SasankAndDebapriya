@@ -1,6 +1,9 @@
 'use strict';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const P = new URLSearchParams(location.search);
+/* real visible height: some mobile browsers (Edge) count their bottom address bar as screen space */
+{ const setH = () => document.documentElement.style.setProperty('--appH', Math.round((window.visualViewport?.height || innerHeight)) + 'px');
+  setH(); addEventListener('resize', () => { if (scrollY < 40) setH(); }); }
 if (P.has('static')) document.documentElement.classList.add('static');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._); t._ = setTimeout(() => t.classList.remove('show'), 2400); };
@@ -17,7 +20,7 @@ if (guest) $('#rn').value = guest;
 
 /* greeting: Hello ↔ ନମସ୍କାର, message switches language with it */
 const GREET = [
-  { w: 'Hello', m: guest ? `${guest}, you’re invited` : 'dear family & friends', od: false },
+  { w: 'Hello', m: guest ? `${guest}, you’re invited` : 'Dear friends and family', od: false },
   { w: 'ନମସ୍କାର', m: guest ? `${guest}, ଆପଣଙ୍କୁ ସାଦର ନିମନ୍ତ୍ରଣ` : 'ପ୍ରିୟ ପରିଜନ ଓ ବନ୍ଧୁଗଣ', od: true },
 ];
 const hello = $('#hello'), helloW = $('#helloW'), guestEl = $('#guest');
@@ -248,9 +251,23 @@ function ritShow(i, dir = 1) {
 ritDots.forEach((li, k) => li.querySelector('button').onclick = () => ritShow(k, k >= ritCur ? 1 : -1));
 $('#ritPrev').onclick = () => ritShow(ritCur - 1, -1);
 $('#ritNext').onclick = () => ritShow(ritCur + 1, 1);
-{ let x0 = null; const b = $('#ritBody');
-  b.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-  b.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) ritShow(ritCur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); }); }
+/* swipe the ritual card: it follows your finger, then moves to the next / previous ritual */
+{ const card = $('#rit'), b = $('#ritBody'); let x0 = null, y0 = 0, dx = 0, horiz = null;
+  card.addEventListener('touchstart', e => { if (e.target.closest('#ritLine')) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; horiz = null; b.style.transition = 'none'; }, { passive: true });
+  card.addEventListener('touchmove', e => {
+    if (x0 === null) return;
+    const mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
+    if (horiz === null && (Math.abs(mx) > 8 || Math.abs(my) > 8)) horiz = Math.abs(mx) > Math.abs(my);
+    if (!horiz) return;
+    const edge = (ritCur === 0 && mx > 0) || (ritCur === RIT.length - 1 && mx < 0);
+    dx = edge ? mx * .25 : mx; b.style.transform = `translateX(${dx}px)`; b.style.opacity = String(1 - Math.min(.5, Math.abs(dx) / 500));
+  }, { passive: true });
+  card.addEventListener('touchend', () => {
+    if (x0 === null) return; x0 = null;
+    b.style.transition = 'transform .25s ease, opacity .25s ease'; b.style.transform = ''; b.style.opacity = '';
+    if (horiz && Math.abs(dx) > 50) { const d = dx < 0 ? 1 : -1, n = ritCur + d; if (n >= 0 && n < RIT.length) { ritShow(n, d); card.classList.add('swiped'); } }
+  });
+}
 /* hold the card at its tallest ritual so the screen never jumps */
 function ritFit() {
   const body = $('#ritBody'), keep = ritCur; body.style.minHeight = '';
@@ -344,9 +361,14 @@ function showEv(i) {
     ? `${P.img ? `<img src="${P.img}" alt="" width="44" height="44" loading="lazy">` : '<span class="pev-home">⌂</span>'}<div><b>${P.name}</b><span>${P.addr}</span></div>`
     : e.note ? `<span class="pev-home">✦</span><div><b>${e.note}</b><span>We’ll update this page with the details</span></div>`
     : `<span class="pev-home">⌂</span><div><b>With family, at home</b><span>Time and place to be shared soon</span></div>`;
-  $('#pevActs').innerHTML = (P ? `<a class="btn btn-red btn-sm" target="_blank" rel="noopener" href="${P.map}">Get directions</a><button type="button" class="btn btn-ghost btn-sm" data-copy="${P.copy}">Copy address</button>` : '')
-    + `<button type="button" class="btn btn-ghost btn-sm" data-ics="${e.k}">+ Calendar</button>`;
+  const I = {
+    dir: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>',
+    cal: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>' };
+  $('#pevActs').innerHTML = (P ? `<a class="btn btn-red btn-sm pa" target="_blank" rel="noopener" href="${P.map}">${I.dir}<span>Directions</span></a><button type="button" class="btn btn-ghost btn-sm pa" data-copy="${P.copy}">${I.copy}<span>Copy</span></button>` : '')
+    + `<button type="button" class="btn btn-ghost btn-sm pa" data-ics="${e.k}">${I.cal}<span>Calendar</span></button>`;
   $('#pevCount').textContent = `${i + 1} / ${EVS.length}`;
+  const sc = $('#pevSwipeN'); if (sc) sc.textContent = `${i + 1} / ${EVS.length}`;
   $('#pevPrev').disabled = i === 0; $('#pevNext').disabled = i === EVS.length - 1;
   // map: highlight the venue, draw the route and drive the car when the city changes
   $$('.m-pin').forEach(p => p.classList.toggle('on', !!(P && P.pin) && p.id === P.pin));
@@ -375,18 +397,36 @@ $$('.m-pin').forEach(p => p.addEventListener('click', () => {
   $('#venues').classList.add('route');
   drive(p.id === 'pinPuri' ? 'pinBbsr' : 'pinPuri', p.id);
 }));
-{ let x0 = null;
-  pev.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-  pev.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) showEv(evCur + (dx < 0 ? 1 : -1)); }); }
+{ let x0 = null, y0 = 0, dx = 0, horiz = null;
+  const parts = () => [pev.querySelector('.pev-art'), pev.querySelector('.pev-txt')];
+  pev.addEventListener('touchstart', e => { if (e.target.closest('a,button')) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; horiz = null; parts().forEach(n => n.style.transition = 'none'); }, { passive: true });
+  pev.addEventListener('touchmove', e => {
+    if (x0 === null) return;
+    const mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
+    if (horiz === null && (Math.abs(mx) > 8 || Math.abs(my) > 8)) horiz = Math.abs(mx) > Math.abs(my);
+    if (!horiz) return;
+    const edge = (evCur === 0 && mx > 0) || (evCur === EVS.length - 1 && mx < 0);
+    dx = edge ? mx * .25 : mx; parts().forEach(n => { n.style.transform = `translateX(${dx}px)`; n.style.opacity = String(1 - Math.min(.5, Math.abs(dx) / 500)); });
+  }, { passive: true });
+  pev.addEventListener('touchend', () => {
+    if (x0 === null) return; x0 = null;
+    parts().forEach(n => { n.style.transition = 'transform .25s ease, opacity .25s ease'; n.style.transform = ''; n.style.opacity = ''; });
+    if (horiz && Math.abs(dx) > 50) { const n = evCur + (dx < 0 ? 1 : -1); if (n >= 0 && n < EVS.length) { showEv(n); pev.classList.add('swiped'); } }
+  });
+}
 { // open the next event still to come; before the wedding week, open the wedding itself
   const now = Date.now(), nxt = EVS.findIndex(e => evTime(e.e) > now);
   showEv(now < evTime('2027-01-28T00:00') ? EVS.findIndex(e => e.k === 'wed') : nxt < 0 ? EVS.length - 1 : nxt); }
 /* one fixed size for the event card and the map strip: measured at the tallest event, so browsing never resizes them */
 function pevFit() {
-  const keep = evCur, foot = $('#mapFoot');
-  pev.style.minHeight = ''; foot.style.minHeight = '';
-  let h = 0, f = 0;
-  for (let i = 0; i < EVS.length; i++) { evCur = -1; showEv(i); h = Math.max(h, pev.offsetHeight); f = Math.max(f, foot.offsetHeight); }
+  const keep = evCur, foot = $('#mapFoot'), txt = pev.querySelector('.pev-txt');
+  pev.style.minHeight = ''; foot.style.minHeight = ''; txt.style.minHeight = ''; tl.style.minHeight = '';
+  let h = 0, f = 0, t = 0, d = 0;
+  for (let i = 0; i < EVS.length; i++) { evCur = -1; showEv(i); h = Math.max(h, pev.offsetHeight); f = Math.max(f, foot.offsetHeight); t = Math.max(t, txt.offsetHeight); d = Math.max(d, tl.offsetHeight); }
+  // the dates + events box keeps the busiest day's height, so a one-event day doesn't pull the card up
+  tl.style.minHeight = d + 'px';
+  // the text area always takes the longest event's height, so the venue row and buttons never move
+  txt.style.minHeight = t + 'px';
   pev.style.minHeight = h + 'px'; foot.style.minHeight = f + 'px';
   evCur = -1; showEv(keep);
 }
@@ -477,13 +517,13 @@ const BOAT = `<svg class="hull" viewBox="0 12 90 24" aria-hidden="true"><path d=
 const sea = $('#sea'), wall = $('#wall'), laneBox = $('#seaLanes');
 const PHONE = innerWidth < 600;
 const MAX_BOATS = PHONE ? 9 : 15;
-const N_LANES = 3;
+const N_LANES = PHONE ? 2 : 3;
 const SPEED = PHONE ? [16, 22, 19] : [24, 32, 28];       // px per second, per lane (far → near)
 const GAP = PHONE ? 46 : 90;                             // space between boats in a lane
 const lanes = Array.from({ length: N_LANES }, () => []);
 let seaW = 0;
 function laneGeom() {
-  const H = sea.clientHeight, top = PHONE ? 58 : 76, bottom = PHONE ? 74 : 92;
+  const H = sea.clientHeight, top = PHONE ? 40 : 76, bottom = PHONE ? 70 : 92;
   const step = (H - top - bottom) / N_LANES;
   return Array.from({ length: N_LANES }, (_, i) => Math.round(top + step * (i + 1)));   // water line of each lane
 }
@@ -713,6 +753,7 @@ const HOTEL = 'Hotel Golden Palace Rivera, Marine Drive Road, Puri, Odisha', RCC
     $('#stWhen').textContent = ch.when || ''; $('#stWhen').hidden = !ch.when;
     $('#stTitle').textContent = ch.title; $('#stSub').textContent = ch.sub || '';
     $('#stDesc').textContent = ch.text || ''; panel.classList.toggle('draft', !!ch.draft); panel.dataset.key = ch.key;
+    stMoreCheck();
     film.innerHTML = frames(ch, i); film.scrollLeft = 0;
     panel.style.setProperty('--dir', dir); panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
     $('#stPrev').disabled = i === 0; $('#stNext').disabled = i === chs.length - 1;
@@ -729,6 +770,13 @@ const HOTEL = 'Hotel Golden Palace Rivera, Marine Drive Road, Puri, Odisha', RCC
   $('#filmNext').onclick = () => film.scrollBy({ left: step(), behavior: 'smooth' });
   $('#stPrev').onclick = () => showCh(stCur - 1, -1);
   $('#stNext').onclick = () => showCh(stCur + 1, 1);
+  // long chapter text: show three lines and a "Read more" that opens the rest in place
+  function stMoreCheck() {
+    const d = $('#stDesc'), m = $('#stMore'), t = $('.st-text');
+    t.classList.remove('open'); m.textContent = 'Read more';
+    requestAnimationFrame(() => { m.hidden = !(d.scrollHeight > d.clientHeight + 2); });
+  }
+  $('#stMore').onclick = () => { const t = $('.st-text'), open = t.classList.toggle('open'); $('#stMore').textContent = open ? 'Show less' : 'Read more'; };
   fetch('/story/story.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
     chs = d.chapters || [];
     line.style.setProperty('--n', chs.length);
@@ -767,4 +815,45 @@ const HOTEL = 'Hotel Golden Palace Rivera, Marine Drive Road, Puri, Odisha', RCC
   addEventListener('keydown', e => { if (lb.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
   { let x0 = null; lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
     lb.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); }); }
+}
+
+
+/* first screen: if the countdown would sit under the bottom nav (short screens, Edge's address bar),
+   scale the hero content down just enough to keep a 16px gap */
+{
+  const inner = $('.hero-in'), count = $('#count'), dock = $('#dock');
+  function fitHero() {
+    if (getComputedStyle(dock).display === 'none' || scrollY > 40) { if (getComputedStyle(dock).display === 'none') inner.style.transform = ''; return; }
+    inner.style.transform = '';
+    const top = inner.getBoundingClientRect().top, need = count.getBoundingClientRect().bottom - top;
+    const room = dock.getBoundingClientRect().top - 16 - top;
+    const s = need > room ? Math.max(.72, room / need) : 1;
+    inner.style.transformOrigin = '50% 0'; inner.style.transform = s < 1 ? `scale(${s.toFixed(3)})` : '';
+  }
+  fitHero(); document.fonts?.ready.then(fitHero); setTimeout(fitHero, 900);
+  addEventListener('resize', () => setTimeout(fitHero, 60));
+}
+
+
+/* ?debug: shows what the browser reports about the screen (to tune the first screen on Edge etc.) */
+if (P.has('debug')) {
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;left:8px;top:72px;z-index:999;background:rgba(0,0,0,.8);color:#fff;font:12px/1.4 monospace;padding:8px 10px;border-radius:10px;white-space:pre;pointer-events:none';
+  document.body.appendChild(box);
+  const probe = document.createElement('div'); probe.style.cssText = 'position:fixed;top:0;height:100svh;width:0;visibility:hidden'; document.body.appendChild(probe);
+  const show = () => { const c = $('#count').getBoundingClientRect(), d = $('#dock').getBoundingClientRect();
+    box.textContent = `width ${innerWidth} (zoom ${(devicePixelRatio).toFixed(2)})\ninnerHeight ${innerHeight}\nvisualViewport ${Math.round(visualViewport?.height || 0)}\n100svh ${probe.offsetHeight}\n--appH ${getComputedStyle(document.documentElement).getPropertyValue('--appH')}\ndock top ${Math.round(d.top)}\ntimer bottom ${Math.round(c.bottom)}\ngap ${Math.round(d.top - c.bottom)}\nscale ${$('.hero-in').style.transform || 'none'}\nUA ${/EdgA|Edg\//.test(navigator.userAgent) ? 'Edge' : 'other'}`; };
+  show(); setInterval(show, 1000);
+}
+
+
+/* blessing card: live character count, name filled in if we know it */
+{
+  const wt = $('#wt'), wn = $('#wn'), cnt = $('#wtCount');
+  const upd = () => { cnt.textContent = `${wt.value.length} / 160`; cnt.classList.toggle('near', wt.value.length > 140); };
+  wt.addEventListener('input', upd); upd();
+  if (!wn.value) { try { wn.value = JSON.parse(localStorage.getItem('sd-rsvp'))?.name || P.get('to') || ''; } catch {} }
+  // Enter sends from the message box (Shift+Enter for a new line)
+  wt.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#wishForm').requestSubmit(); } });
+  $('#wishForm').addEventListener('submit', () => setTimeout(upd, 50));
 }

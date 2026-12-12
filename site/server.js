@@ -360,9 +360,9 @@ function serveStatic(req, res, url) {
     const etag = `"${st.size.toString(16)}-${st.mtimeMs.toString(16)}"`;
     const headers = {
       'Content-Type': type, ETag: etag, 'Last-Modified': st.mtime.toUTCString(),
-      'Cache-Control': ext === '.html' ? 'no-cache'
-        : /^image\/|^font\//.test(type) ? 'public, max-age=604800, stale-while-revalidate=2592000'
-        : 'public, max-age=3600, stale-while-revalidate=86400',
+      // pages, styles, scripts and content files are re-checked on every visit (cheap 304 when unchanged),
+      // so phones always get the latest version; only images are cached for a week
+      'Cache-Control': /^image\/|^font\//.test(type) ? 'public, max-age=604800, stale-while-revalidate=2592000' : 'no-cache',
     };
     if (req.headers['if-none-match'] === etag) return send(res, 304, '', headers);
     const ae = String(req.headers['accept-encoding'] || '');
