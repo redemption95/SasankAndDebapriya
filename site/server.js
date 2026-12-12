@@ -41,7 +41,8 @@ const rsvps = store('rsvps');
 const wishes = store('wishes');
 const travels = store('travel');
 const scores = store('scores');
-for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { rsvps.flushNow(); wishes.flushNow(); travels.flushNow(); scores.flushNow(); process.exit(0); });
+const reactions = store('reactions'); // one row per device per photo: { d, k, e }
+for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { rsvps.flushNow(); wishes.flushNow(); travels.flushNow(); scores.flushNow(); reactions.flushNow(); process.exit(0); });
 
 /* ---------- helpers ---------- */
 const SECURITY_HEADERS = {
@@ -221,6 +222,42 @@ function apiLeaderboard(req, res) {
   const teams = Object.fromEntries(TEAMS.map(t => { const r = rows.filter(x => x.team === t); return [t, { players: r.length, score: r.reduce((s, x) => s + x.score, 0) }]; }));
   const top = rows.slice().sort((a, b) => b.score - a.score).slice(0, 10).map(r => ({ name: r.name, team: r.team, score: r.score, correct: r.correct, total: r.total }));
   json(res, 200, { teams, top, players: rows.length });
+}
+
+/* ---------- story reactions: ❤️ 😂 🥹 🔥, one per guest (device) per photo, counts shared by everyone ---------- */
+let storyKeys = { mtime: 0, set: new Set() };
+function validPhoto(key) { // only real photos from story.json can be reacted to
+  const f = path.join(ROOT, 'story', 'story.json');
+  try {
+    const m = fs.statSync(f).mtimeMs;
+    if (m !== storyKeys.mtime) {
+      const set = new Set();
+      for (const ch of JSON.parse(fs.readFileSync(f, 'utf8')).chapters || []) for (const ph of ch.photos || []) if (ph.src) set.add(String(ph.src).replace(/\?.*$/, ''));
+      storyKeys = { mtime: m, set };
+    }
+  } catch { return false; }
+  return storyKeys.set.has(key);
+}
+function reactionCounts() {
+  const out = {};
+  for (const r of reactions.rows) { (out[r.k] ||= [0, 0, 0, 0])[r.e]++; }
+  return out;
+}
+function apiReactionsGet(req, res) {
+  json(res, 200, { counts: reactionCounts() }, { 'Cache-Control': 'no-store' });
+}
+async function apiReactionsPost(req, res) {
+  if (limited('react:' + clientIp(req), 400, 3600e3)) return json(res, 429, { error: 'Too many reactions, take a breath!' });
+  let b; try { b = JSON.parse(await readBody(req, 1024)); } catch (e) { return json(res, e.status || 400, { error: 'Bad request' }); }
+  const d = String(b.d || '').slice(0, 40), k = String(b.k || '').replace(/\?.*$/, '').slice(0, 200);
+  const e = b.e === null ? null : Number(b.e);
+  if (!/^[a-z0-9-]{8,40}$/i.test(d) || !validPhoto(k) || !(e === null || [0, 1, 2, 3].includes(e))) return json(res, 400, { error: 'Bad request' });
+  const i = reactions.rows.findIndex(r => r.d === d && r.k === k);
+  if (e === null) { if (i >= 0) reactions.rows.splice(i, 1); }
+  else if (i >= 0) reactions.rows[i].e = e;
+  else reactions.rows.push({ d, k, e, at: Date.now() });
+  reactions.save();
+  json(res, 200, { ok: true, counts: reactionCounts()[k] || [0, 0, 0, 0] });
 }
 
 function apiWishesList(req, res) {
@@ -436,6 +473,8 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/quiz' && req.method === 'GET') return apiQuiz(req, res);
     if (p === '/api/quiz' && req.method === 'POST') return await apiQuizSubmit(req, res);
     if (p === '/api/leaderboard' && req.method === 'GET') return apiLeaderboard(req, res);
+    if (p === '/api/reactions' && req.method === 'GET') return apiReactionsGet(req, res);
+    if (p === '/api/reactions' && req.method === 'POST') return await apiReactionsPost(req, res);
     if (p === '/api/wishes' && req.method === 'GET') return apiWishesList(req, res);
     if (p === '/api/wishes' && req.method === 'POST') return await apiWishesAdd(req, res);
     if (p.startsWith('/api/')) return json(res, 404, { error: 'Not found' });

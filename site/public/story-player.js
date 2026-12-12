@@ -31,11 +31,13 @@
     bindInput();
     $q('.sp-rx').addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
-      const p = cur().item, k = +b.dataset.k, key = 'sd-rx:' + (p.src || '').replace(/\?.*$/, '');
-      let mine = null; try { mine = localStorage.getItem(key); } catch {}
-      const now = mine === String(k) ? null : String(k);
-      try { now == null ? localStorage.removeItem(key) : localStorage.setItem(key, now); } catch {}
+      const key = photoKey(cur().item), k = +b.dataset.k, was = myRx(key), now = was === k ? null : k;
+      // update the screen straight away, then tell the server
+      const c = (counts[key] ||= [0, 0, 0, 0]); if (was != null) c[was] = Math.max(0, c[was] - 1); if (now != null) c[now]++;
+      try { now == null ? localStorage.removeItem('sd-rx:' + key) : localStorage.setItem('sd-rx:' + key, String(now)); } catch {}
       paintRx(); if (now != null) floatUp(EMO[k]);
+      fetch('/api/reactions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ d: deviceId(), k: key, e: now }) })
+        .then(r => r.ok ? r.json() : null).then(j => { if (j?.counts) { counts[key] = j.counts; if (photoKey(cur().item) === key) paintRx(); } }).catch(() => {});
     });
     addEventListener('popstate', () => { if (isOpen) close(true); });
     document.addEventListener('visibilitychange', () => { if (!isOpen) return; const v = $q('.sp-vid'); if (document.hidden) { if (!v.hidden) v.pause(); } });
@@ -59,6 +61,7 @@
     el.hidden = false; isOpen = true; document.documentElement.classList.add('menu-open');
     history.pushState({ sdPlayer: 1 }, '');
     window.sdMusic?.duck(false); paintSnd();
+    if (o.chapters) loadCounts();
     show();
   }
   function close(fromBack) {
@@ -155,10 +158,24 @@
     });
   }
 
+  // shared reaction counts (from the server) + this guest's own choice (remembered on the phone)
+  let counts = {}, countsAt = 0;
+  const photoKey = p => String(p?.src || '').replace(/\?.*$/, '');
+  const myRx = key => { try { const v = localStorage.getItem('sd-rx:' + key); return v == null ? null : +v; } catch { return null; } };
+  function deviceId() {
+    let id; try { id = localStorage.getItem('sd-dev'); } catch {}
+    if (!id) { id = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); try { localStorage.setItem('sd-dev', id); } catch {} }
+    return id;
+  }
+  function loadCounts() {
+    if (Date.now() - countsAt < 20000) return;
+    countsAt = Date.now();
+    fetch('/api/reactions', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j?.counts) { counts = j.counts; if (isOpen) paintRx(); } }).catch(() => {});
+  }
   function paintRx() {
     const rx = $q('.sp-rx'); if (!opts.chapters) { rx.innerHTML = ''; return; }
-    const p = cur().item || {}; let mine = null; try { mine = localStorage.getItem('sd-rx:' + (p.src || '').replace(/\?.*$/, '')); } catch {}
-    rx.innerHTML = EMO.map((e, k) => `<button type="button" data-k="${k}" class="${mine === String(k) ? 'mine' : ''}" aria-label="React ${e}">${e}</button>`).join('');
+    const key = photoKey(cur().item), mine = myRx(key), c = counts[key] || [0, 0, 0, 0];
+    rx.innerHTML = EMO.map((e, k) => `<button type="button" data-k="${k}" class="${mine === k ? 'mine' : ''}" aria-label="React ${e}${c[k] ? ', ' + c[k] : ''}"><span>${e}</span>${c[k] ? `<b>${c[k]}</b>` : ''}</button>`).join('');
   }
   function floatUp(e) { const f = document.createElement('div'); f.className = 'sp-float'; f.textContent = e; f.style.left = (20 + Math.random() * 60) + '%'; el.appendChild(f); setTimeout(() => f.remove(), 1400); }
   function paintSnd() { const on = window.sdMusic?.isOn() ?? false; const b = $q('.sp-snd'); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Mute music' : 'Play music'); }

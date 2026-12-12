@@ -1927,3 +1927,15 @@ body.sp-cubing::before{content:"";position:fixed;inset:0;background:#000;z-index
 .pcard .pic{--s:clamp(84px,24vw,104px)!important;margin-bottom:10px}
 .hc-top .pic{--s:72px!important}
 @media (max-width:599px){ .pcard .pic{--s:84px!important;margin-bottom:8px} .hc-top .pic{--s:64px!important} }
+.sp-rx button{width:auto;min-width:48px;padding:0 11px;display:inline-flex;align-items:center;justify-content:center;gap:5px}.sp-rx button span{font-size:19px;line-height:1}.sp-rx button b{font:700 14px var(--sans);color:#fff}.sp-rx button.mine b{color:var(--maroon)}
+/* Our story card: a little bigger */
+.st-stories{padding:22px 18px 10px}
+.st-rings{gap:8px;padding:6px 2px 14px}
+.st-ring{width:104px}
+.st-ring .av{width:98px;height:98px}
+.st-ring .av .ph{font-size:34px}
+.st-ring b{font-size:13px;height:17px;margin-top:8px}
+.st-ring small{font-size:11px;height:15px}
+.st-watch{height:56px;font-size:16.5px;margin:10px 0 8px}
+.st-hint{font-size:13px}
+@media (min-width:900px){ .st-ring{width:120px} .st-ring .av{width:112px;height:112px} .st-stories{padding:28px 30px 12px} }
