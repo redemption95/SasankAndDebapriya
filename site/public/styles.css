@@ -1985,3 +1985,27 @@ body.sp-cubing::before{content:"";position:fixed;inset:0;background:#000;z-index
 .madeby-wink{font-style:normal;color:#f3c66b;opacity:1}
 .credits{text-align:center;max-width:620px;margin-left:auto;margin-right:auto}.credits-h{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#f3c66b;opacity:1;margin-bottom:6px}
 .credits-h{color:inherit;opacity:.85}.madeby+.credits{margin-top:30px}
+.sp[data-type="note"] .sp-intro{display:flex}.sp[data-type="note"] .sp-cap{display:none}.sp[data-type="note"] .sp-intro p{font-size:24px;line-height:1.5;font-style:italic}
+/* "Tap me" preview on people photos */
+.pic.peek{animation:picRing 2.6s linear infinite,picGlow 2.2s ease-in-out infinite,picPeek 1.2s cubic-bezier(.3,.7,.3,1)}
+@keyframes picPeek{0%{transform:scale(1)}30%{transform:scale(1.12)}55%{transform:scale(.97)}75%{transform:scale(1.05)}100%{transform:scale(1)}}
+.tap-me{position:absolute;z-index:5;transform:translate(-10%,-100%);background:var(--red);color:#fff;font:700 12.5px var(--sans);padding:6px 11px;border-radius:999px 999px 999px 4px;box-shadow:0 8px 18px -6px rgba(184,20,44,.6);white-space:nowrap;pointer-events:none;animation:tapIn .45s cubic-bezier(.3,1.6,.5,1) both}
+.tap-me::after{content:"👆";margin-left:5px}
+.tap-me.out{transition:opacity .4s,transform .4s;opacity:0;transform:translate(-10%,-130%)}
+@keyframes tapIn{from{opacity:0;transform:translate(-10%,-60%) scale(.6)}to{opacity:1;transform:translate(-10%,-100%) scale(1)}}
+.tap-me{transform:translate(-50%,-50%);border-radius:999px;animation:tapIn2 .45s cubic-bezier(.3,1.6,.5,1) both;box-shadow:0 0 0 3px var(--paper),0 8px 18px -6px rgba(184,20,44,.6)}
+.tap-me.out{transform:translate(-50%,-80%)}
+@keyframes tapIn2{from{opacity:0;transform:translate(-50%,-10%) scale(.6)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+/* one-time tap icon on faces */
+.tap-hint{position:absolute;z-index:5;font-size:26px;line-height:1;pointer-events:none;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 6px rgba(0,0,0,.35));animation:tapHint 1.6s ease forwards}
+@keyframes tapHint{0%{opacity:0;transform:translate(-30%,-20%) scale(.8)}20%{opacity:1;transform:translate(-50%,-50%) scale(1)}35%{transform:translate(-50%,-50%) scale(.85)}50%{transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+/* tap icon: pops in, taps a few times, stays a while, then fades */
+.tap-hint{font-size:28px;animation:tapHint2 4.2s ease forwards}
+@keyframes tapHint2{
+  0%{opacity:0;transform:translate(-30%,-10%) scale(.5)}
+  8%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}
+  13%{transform:translate(-50%,-50%) scale(1)}
+  25%{transform:translate(-50%,-50%) scale(.82)} 32%{transform:translate(-50%,-50%) scale(1)}
+  47%{transform:translate(-50%,-50%) scale(.82)} 54%{transform:translate(-50%,-50%) scale(1)}
+  69%{transform:translate(-50%,-50%) scale(.82)} 76%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}

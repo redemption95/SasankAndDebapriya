@@ -8,7 +8,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const PHOTO_MS = 5000, PEOPLE_MS = 4000, GUESS_MS = 12000, AFTER_MS = 4500;
   const EMO = ['❤️', '😂', '🥹', '🔥'];
-  let el, $q, groups = [], opts = {}, g = 0, i = 0, dur = PHOTO_MS, t0 = 0, elapsed = 0, paused = false, raf = 0, isOpen = false;
+  let el, $q, toastT = 0, memo = {}, groups = [], opts = {}, g = 0, i = 0, dur = PHOTO_MS, t0 = 0, elapsed = 0, paused = false, raf = 0, isOpen = false;
 
   function build() {
     el = document.createElement('div');
@@ -47,16 +47,19 @@
   function slides(grp) {
     const s = [];
     if (opts.chapters) s.push({ type: 'intro' });
-    if (grp.items.length) grp.items.forEach(item => s.push({ type: 'photo', item }));
+    if (grp.items.length) grp.items.forEach(item => s.push(item.note ? { type: 'note', note: item.note } : { type: 'photo', item }));
     else if (opts.chapters) s.push({ type: 'soon' });
     if (opts.chapters) s.push({ type: 'guess' });
     return s;
   }
   const cur = () => slides(groups[g])[i] || {};
+  const loaded = new Set(), warming = new Set();
+  function warm(src) { if (!src || loaded.has(src) || warming.has(src)) return; warming.add(src); const im = new Image(); im.onload = () => { loaded.add(src); warming.delete(src); }; im.onerror = () => warming.delete(src); im.src = src; }
 
   function open(o) {
     if (!el) build();
-    opts = o; groups = o.groups; g = o.group || 0; i = o.item || 0;
+    opts = o; groups = o.groups; g = o.group || 0; i = o.item || 0; memo = {};
+    clearTimeout(toastT); $q('.sp-toast').classList.remove('on'); $q('.sp-toast').textContent = '';
     el.classList.toggle('sp-people', !o.chapters);
     el.hidden = false; isOpen = true; document.documentElement.classList.add('menu-open');
     history.pushState({ sdPlayer: 1 }, '');
@@ -67,12 +70,14 @@
   function close(fromBack) {
     if (!isOpen) return;
     isOpen = false; cancelAnimationFrame(raf); stopVid(); el.hidden = true; el.classList.remove('sp-clean', 'sp-paused');
+    clearTimeout(toastT); $q('.sp-toast').classList.remove('on');
     document.documentElement.classList.remove('menu-open');
     if (!fromBack && history.state?.sdPlayer) history.back();
   }
 
   function show() {
     const grp = groups[g], all = slides(grp), s = all[i], v = $q('.sp-vid');
+    memo[g] = i;
     stopVid();
     el.dataset.type = s.type; el.classList.remove('sp-clean', 'sp-paused');
     $q('.sp-bars').innerHTML = all.map((_, k) => `<div class="sp-bar"><i style="width:${k < i ? 100 : 0}%"></i></div>`).join('');
@@ -90,9 +95,19 @@
       $q('.sp-go').textContent = soonPage ? 'Tap to continue →' : (grp.items.length ? 'Tap to see the photos →' : 'Tap to continue →');
       if (!soonPage) dur = Math.min(16000, Math.max(7000, (grp.text || '').split(/\s+/).length * 260));
     }
+    if (s.type === 'note') {
+      $q('.sp-num').textContent = ''; $q('.sp-intro h3').textContent = ''; $q('.sp-when').textContent = '';
+      $q('.sp-intro p').innerHTML = esc(s.note).replace(/\n/g, '<br>'); $q('.sp-go').textContent = '';
+      dur = Math.min(14000, Math.max(6000, s.note.split(/\s+/).length * 330));
+    }
     if (s.type === 'photo') {
       const p = s.item, img = $q('.sp-img');
-      img.style.opacity = 0; img.onload = () => { img.style.opacity = 1; }; img.src = p.src; img.alt = p.caption || '';
+      img.alt = p.caption || ''; img.style.opacity = 1;
+      if (loaded.has(p.src) || !p.thumb) { img.src = p.src; }
+      else {
+        img.src = p.thumb; // instant, blurry-but-right picture while the sharp one arrives
+        const hi = new Image(); hi.onload = () => { loaded.add(p.src); if (cur().item === p) img.src = p.src; }; hi.src = p.src;
+      }
       $q('.sp-bg').style.backgroundImage = `url("${p.thumb || p.src}")`;
       $q('.sp-cap p').textContent = (p.video ? '▶ ' : '') + (p.caption || '');
       if (p.video) {
@@ -103,8 +118,9 @@
       paintRx();
     } else window.sdMusic?.duck(false);
     if (s.type === 'guess') { guessCard(); dur = GUESS_MS; }
-    // the next photo starts downloading now so it appears instantly
-    const nx = all[i + 1]; if (nx?.type === 'photo' && !nx.item.video) new Image().src = nx.item.src;
+    // get ahead: the next two photos (sharp) and every small copy in this chapter
+    for (const nx of all.slice(i + 1, i + 3)) if (nx?.type === 'photo' && !nx.item.video) warm(nx.item.src);
+    grp.items.forEach(it => it.thumb && warm(it.thumb));
     elapsed = 0; t0 = performance.now(); paused = false;
     cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
   }
@@ -136,12 +152,18 @@
   function turn(dir, toLast) {
     const old = el.cloneNode(true); old.classList.add('sp-old', dir > 0 ? 'sp-out-next' : 'sp-out-prev'); old.querySelectorAll('video').forEach(v => v.remove());
     document.body.appendChild(old); document.body.classList.add('sp-cubing');
-    g += dir; i = 0; show();
+    g += dir;
+    if (dir > 0) i = 0;
+    else { // going back: resume where you were in that chapter (or its last photo), like Instagram
+      const all = slides(groups[g]), lastReal = all.length - (opts.chapters ? 2 : 1);
+      i = Math.min(memo[g] ?? lastReal, lastReal);
+    }
+    show();
     el.classList.remove('sp-in-next', 'sp-in-prev'); void el.offsetWidth; el.classList.add(dir > 0 ? 'sp-in-next' : 'sp-in-prev');
     setTimeout(() => old.remove(), 430);
     setTimeout(() => { el.classList.remove('sp-in-next', 'sp-in-prev'); document.body.classList.remove('sp-cubing'); }, 720);
     const t = $q('.sp-toast'); t.innerHTML = `Chapter ${g + 1}<b>${esc(groups[g].label || groups[g].title)}</b>`;
-    t.classList.remove('on'); void t.offsetWidth; setTimeout(() => t.classList.add('on'), 450);
+    t.classList.remove('on'); void t.offsetWidth; clearTimeout(toastT); toastT = setTimeout(() => { if (isOpen) t.classList.add('on'); }, 450);
   }
 
   function guessCard() {

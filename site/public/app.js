@@ -735,8 +735,9 @@ const HOTEL = 'Hotel Golden Palace Rivera, Marine Drive Road, Puri, Odisha', RCC
   const play = k => { if (!window.sdPlayer || !groups.length) return; window.sdPlayer.open({ groups, group: k, chapters: true }); seen(k); };
   fetch('/story/story.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
     groups = (d.chapters || []).map(ch => {
-      const items = (ch.photos || []).filter(p => !p.sample).map(p => ({ src: p.src, thumb: p.thumb, caption: p.caption, year: p.year, video: p.video }));
-      return { key: ch.key, title: ch.title, label: ch.label, when: ch.when, text: ch.text, soon: ch.soon, guess: ch.guess, items, avatar: items[0]?.thumb || items[0]?.src };
+      const items = (ch.photos || []).filter(p => !p.sample).map(p => p.note ? { note: p.note } : ({ src: p.src, thumb: p.thumb, caption: p.caption, year: p.year, video: p.video }));
+      const firstPic = items.find(it => it.src);
+      return { key: ch.key, title: ch.title, label: ch.label, when: ch.when, text: ch.text, soon: ch.soon, guess: ch.guess, items, avatar: firstPic?.thumb || firstPic?.src };
     });
     const short = w => (w || '').replace(/ 20(\d\d)$/, ' ’$1');
     $('#stRings').innerHTML = groups.map((gr, k) => `<button type="button" class="st-ring" data-k="${k}" aria-label="Watch ${esc(gr.title)}"><span class="av">${gr.items.length
@@ -921,4 +922,22 @@ if (P.has('debug')) {
       setTimeout(() => w.remove(), 1400);
     }, { once: true });
   } else w?.remove();
+}
+
+
+/* every face (people photos and story circles): the first time it scrolls into view, a small tap icon
+   pops on it and fades away straight after, so guests know it opens */
+{
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    io.unobserve(en.target);
+    const host = en.target, box = host.parentElement;
+    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+    const tip = document.createElement('span'); tip.className = 'tap-hint'; tip.textContent = '\u{1F446}'; tip.setAttribute('aria-hidden', 'true');
+    tip.style.left = (host.offsetLeft + host.offsetWidth * 0.72) + 'px'; tip.style.top = (host.offsetTop + host.offsetHeight * 0.72) + 'px';
+    box.appendChild(tip);
+    tip.addEventListener('animationend', () => tip.remove());
+  }), { threshold: 0.8 });
+  const watch = () => $$('.pic:has(img), #stRings .st-ring .av').forEach(el => { if (!el.dataset.tapWatched) { el.dataset.tapWatched = 1; io.observe(el); } });
+  watch(); setTimeout(watch, 1500); setTimeout(watch, 4000); // story circles arrive after the story data loads
 }
