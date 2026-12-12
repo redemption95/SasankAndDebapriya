@@ -899,6 +899,16 @@ if (P.has('debug')) {
   const w = $('#welcome'), root = document.documentElement;
   if (w && !root.classList.contains('opened')) {
     const to = P.get('to'); if (to) $('#wcDear').textContent = `Dear ${to.slice(0, 40)},`;
+    // countdown to the wedding on the cover too
+    const pad = n => String(n).padStart(2, '0');
+    const wcTick = () => {
+      if (!document.body.contains(w)) return;
+      let t = Math.max(0, T - Date.now()) / 1000;
+      $('#wcD').textContent = Math.floor(t / 86400); $('#wcH').textContent = pad(Math.floor(t % 86400 / 3600));
+      $('#wcM').textContent = pad(Math.floor(t % 3600 / 60)); $('#wcS').textContent = pad(Math.floor(t % 60));
+      setTimeout(wcTick, 1000 - Date.now() % 1000);
+    };
+    wcTick();
     // no scrolling or rubber-banding while the cover is up
     const block = e => { if (e.cancelable) e.preventDefault(); };
     ['touchmove', 'wheel'].forEach(t => w.addEventListener(t, block, { passive: false }));
