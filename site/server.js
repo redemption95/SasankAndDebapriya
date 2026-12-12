@@ -343,13 +343,13 @@ async function admin(req, res, url) {
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png',
-  '.webp': 'image/webp', '.avif': 'image/avif', '.gif': 'image/gif', '.ico': 'image/x-icon', '.mp3': 'audio/mpeg',
+  '.webp': 'image/webp', '.avif': 'image/avif', '.gif': 'image/gif', '.ico': 'image/x-icon', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4',
   '.mp4': 'video/mp4', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.pdf': 'application/pdf',
 };
 const gzCache = new Map();
 /* cache-busting: the page links its CSS/JS as /app.js?v=<hash of the file>, so browsers and
    Cloudflare fetch fresh files after every deploy instead of an old cached copy */
-const BUSTED = ['/styles.css', '/app.js', '/rituals-art.js'];
+const BUSTED = ['/styles.css', '/app.js', '/rituals-art.js', '/boot.js'];
 const verCache = new Map();
 function assetVersion(rel) {
   const f = path.join(ROOT, rel); let st; try { st = fs.statSync(f); } catch { return ''; }
@@ -387,7 +387,7 @@ function serveStatic(req, res, url) {
       'Content-Type': type, ETag: etag, 'Last-Modified': st.mtime.toUTCString(),
       // pages, styles, scripts and content files are re-checked on every visit (cheap 304 when unchanged),
       // so phones always get the latest version; only images are cached for a week
-      'Cache-Control': /^image\/|^font\//.test(type) ? 'public, max-age=604800, stale-while-revalidate=2592000' : 'no-cache',
+      'Cache-Control': /^image\/|^font\/|^audio\//.test(type) ? 'public, max-age=604800, stale-while-revalidate=2592000' : 'no-cache',
     };
     if (req.headers['if-none-match'] === etag) return send(res, 304, '', headers);
     const ae = String(req.headers['accept-encoding'] || '');
@@ -405,6 +405,16 @@ function serveStatic(req, res, url) {
         c = { etag, buf }; gzCache.set(key, c);
       }
       return send(res, 200, req.method === 'HEAD' ? '' : c.buf, { ...headers, 'Content-Encoding': enc, 'Content-Length': c.buf.length });
+    }
+    // byte ranges, so audio/video stream and start playing at once (iPhones require this for media)
+    headers['Accept-Ranges'] = 'bytes';
+    const m = /^bytes=(\d*)-(\d*)$/.exec(String(req.headers.range || ''));
+    if (m && (m[1] || m[2])) {
+      let start = m[1] ? +m[1] : Math.max(0, st.size - +m[2]), end = m[1] && m[2] ? Math.min(+m[2], st.size - 1) : st.size - 1;
+      if (start > end || start >= st.size) return send(res, 416, '', { ...headers, 'Content-Range': `bytes */${st.size}` });
+      res.writeHead(206, { ...SECURITY_HEADERS, ...headers, 'Content-Range': `bytes ${start}-${end}/${st.size}`, 'Content-Length': end - start + 1 });
+      if (req.method === 'HEAD') return res.end();
+      return fs.createReadStream(file, { start, end }).pipe(res);
     }
     res.writeHead(200, { ...SECURITY_HEADERS, ...headers, 'Content-Length': st.size });
     if (req.method === 'HEAD') return res.end();

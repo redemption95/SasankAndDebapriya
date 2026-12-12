@@ -857,3 +857,82 @@ if (P.has('debug')) {
   wt.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#wishForm').requestSubmit(); } });
   $('#wishForm').addEventListener('submit', () => setTimeout(upd, 50));
 }
+
+
+/* background music: "Snehithane" on violin (Riya Sebastian's cover). Nothing downloads until the guest
+   taps the speaker; then it streams, fades in, loops, is remembered, and pauses when the tab is hidden. */
+{
+  const btn = $('#sndBtn'), KEY = 'sd-music', SRC = '/sound/snehithane.m4a', VOL = .7;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  let audio = null, ctx = null, gain = null, on = false, pauseT = 0;
+
+  function setup() {
+    audio = new Audio(); audio.src = SRC; audio.loop = true; audio.preload = 'auto';
+    audio.addEventListener('waiting', () => on && btn.classList.add('loading'));
+    audio.addEventListener('playing', () => btn.classList.remove('loading'));
+    // Web Audio for smooth fades (iPhones ignore audio.volume)
+    if (AC) { try { ctx = new AC(); gain = ctx.createGain(); gain.gain.value = 0; ctx.createMediaElementSource(audio).connect(gain).connect(ctx.destination); } catch { ctx = null; } }
+  }
+  function fade(to, secs) {
+    if (!ctx) { audio.volume = to; return; }
+    const t = ctx.currentTime, g = gain.gain;
+    g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(to, t + secs);
+  }
+  // returns true once sound is really coming out
+  function start() {
+    if (!audio) setup();
+    btn.classList.add('loading');
+    // give the audio engine a moment to unlock (it only can inside a tap)
+    const unlock = ctx ? Promise.race([ctx.resume(), new Promise(r => setTimeout(r, 400))]) : null;
+    return audio.play().then(() => unlock).then(() => {
+      if (ctx && ctx.state !== 'running') { if (!navigator.userActivation?.isActive) audio.pause(); throw 0; } // blocked until a tap
+      btn.classList.remove('loading'); fade(VOL, 2.5); return true;
+    }).catch(() => { btn.classList.remove('loading'); return false; });
+  }
+  // browsers allow sound only after the guest's first tap/key: start then
+  const EVS = ['pointerdown', 'touchend', 'click', 'keydown'];
+  let armed = false;
+  const onGesture = e => {
+    if (e.target.closest?.('#sndBtn')) return; // the button handles itself
+    if (on) start().then(ok => { if (ok) disarm(); }); // keep listening until sound really starts
+  };
+  const arm = () => { if (!armed) { armed = true; EVS.forEach(t => addEventListener(t, onGesture, true)); } };
+  const disarm = () => { armed = false; EVS.forEach(t => removeEventListener(t, onGesture, true)); };
+
+  function set(v, remember = true) {
+    on = v; btn.setAttribute('aria-pressed', v);
+    btn.setAttribute('aria-label', v ? 'Mute music' : 'Play music: Snehithane on violin');
+    if (remember) try { localStorage.setItem(KEY, v ? '1' : '0'); } catch {}
+    clearTimeout(pauseT);
+    if (v) start().then(ok => { if (!ok && on) arm(); });
+    else { disarm(); if (audio) { btn.classList.remove('loading'); fade(0, .6); pauseT = setTimeout(() => audio.pause(), 700); } }
+  }
+
+  // tapping the speaker while it's "on" but still waiting for a first tap starts it instead of muting
+  btn.addEventListener('click', () => { if (on && audio && audio.paused && armed) { disarm(); start(); } else set(!on); });
+  // on by default, unless this guest muted it before; loads after the page so it never slows it down
+  let muted = false; try { muted = localStorage.getItem(KEY) === '0'; } catch {}
+  if (!muted) {
+    btn.setAttribute('aria-pressed', 'true'); on = true; arm();
+    const go = () => setTimeout(() => { if (on && !(audio && !audio.paused)) start().then(ok => { if (!ok && on) arm(); }); }, 1200);
+    document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true });
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!audio || !on) return;
+    if (document.hidden) audio.pause(); else { ctx?.resume(); audio.play().catch(() => {}); }
+  });
+}
+
+
+/* first-visit cover: tapping "Open invitation" (a real tap, so the music may start) swings the doors open */
+{
+  const w = $('#welcome'), root = document.documentElement;
+  if (w && !root.classList.contains('opened')) {
+    const to = P.get('to'); if (to) $('#wcDear').textContent = `Dear ${to.slice(0, 40)},`;
+    $('#wcOpen').addEventListener('click', () => {
+      try { localStorage.setItem('sd-opened', '1'); } catch {}
+      w.classList.add('out'); root.classList.add('opened');
+      setTimeout(() => { w.remove(); if (location.hash) document.querySelector(location.hash)?.scrollIntoView(); }, 1400);
+    }, { once: true });
+  } else w?.remove();
+}
