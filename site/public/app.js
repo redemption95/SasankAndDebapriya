@@ -743,6 +743,22 @@ const HOTEL = 'Hotel Golden Palace Rivera, Marine Drive Road, Puri, Odisha', RCC
       ? `<img src="${esc(gr.avatar)}" alt="" loading="lazy" decoding="async">` : `<span class="ph k-${esc(gr.key)}">${k + 1}</span>`}</span><b>${esc(gr.label || gr.title)}</b><small>${esc(short(gr.when) || (gr.items.length ? '' : 'Soon')) || '&nbsp;'}</small></button>`).join('');
     $('#stRings').onclick = e => { const b = e.target.closest('.st-ring'); if (b) play(+b.dataset.k); };
     $('#stWatch').onclick = () => play(0);
+    // make it obvious the circles scroll: edge fades + arrows that show only when there's more, a hint, and a one-time nudge
+    const rings = $('#stRings'), wrap = $('#stWrap'); let nudging = false;
+    const WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+    $('#stCount').textContent = `${WORDS[groups.length] || groups.length} chapters`;
+    const edges = () => {
+      const max = rings.scrollWidth - rings.clientWidth - 2;
+      wrap.classList.toggle('more-l', rings.scrollLeft > 2); wrap.classList.toggle('more-r', rings.scrollLeft < max);
+      if (rings.scrollLeft > 30 && !nudging) $('#stSwipe').classList.add('done');
+    };
+    rings.addEventListener('scroll', edges, { passive: true }); addEventListener('resize', edges); edges();
+    const nudge = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting || rings.scrollLeft > 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      nudge.disconnect();
+      setTimeout(() => { nudging = true; rings.scrollTo({ left: 70, behavior: 'smooth' }); setTimeout(() => { rings.scrollTo({ left: 0, behavior: 'smooth' }); setTimeout(() => { nudging = false; }, 700); }, 650); }, 500);
+    }), { threshold: .6 });
+    nudge.observe(rings);
   }).catch(() => { $('#stRings').innerHTML = '<p class="st-hint">Our story is on its way. Please refresh in a moment.</p>'; });
 }
 

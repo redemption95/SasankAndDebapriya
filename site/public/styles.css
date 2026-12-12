@@ -1939,3 +1939,31 @@ body.sp-cubing::before{content:"";position:fixed;inset:0;background:#000;z-index
 .st-watch{height:56px;font-size:16.5px;margin:10px 0 8px}
 .st-hint{font-size:13px}
 @media (min-width:900px){ .st-ring{width:120px} .st-ring .av{width:112px;height:112px} .st-stories{padding:28px 30px 12px} }
+/* circles back to their earlier size; the card itself, its text and the button get the room */
+.st-ring{width:90px}
+.st-ring .av{width:84px;height:84px}
+.st-ring .av .ph{font-size:30px}
+.st-ring b{font-size:12px;height:15px;margin-top:6px}
+.st-ring small{font-size:10.5px;height:14px}
+.st-stories{padding:30px 22px 24px}
+.st-rings{gap:6px;padding:6px 2px 18px}
+.st-watch{height:62px;font-size:18px;margin:14px 0 12px;border-radius:999px}
+.st-hint{font-size:14.5px;line-height:1.5;margin:0 4px}
+@media (min-width:900px){ .st-ring{width:100px} .st-ring .av{width:96px;height:96px} .st-stories{padding:36px 34px 28px} .st-watch{max-width:420px} }
+
+/* story circles: show clearly that the row scrolls */
+.st-rings-head{display:flex;justify-content:space-between;align-items:center;margin:0 2px 8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.st-swipe-hint{display:inline-flex;align-items:center;gap:4px;color:var(--red);transition:opacity .4s}
+.st-swipe-hint i{font-style:normal;font-size:16px;line-height:1;display:inline-block;animation:stNudge 1.3s ease-in-out infinite}
+.st-swipe-hint.done{opacity:.45}.st-swipe-hint.done i{animation:none}
+@keyframes stNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.st-rings-wrap{position:relative;margin:0 -22px;padding:0 22px}
+.st-rings-wrap::before,.st-rings-wrap::after{content:"";position:absolute;top:0;bottom:18px;width:46px;z-index:2;pointer-events:none;opacity:0;transition:opacity .25s}
+.st-rings-wrap::before{left:0;background:linear-gradient(90deg,var(--paper) 25%,rgba(255,253,249,0))}
+.st-rings-wrap::after{right:0;background:linear-gradient(270deg,var(--paper) 25%,rgba(255,253,249,0))}
+.st-rings-wrap.more-l::before,.st-rings-wrap.more-r::after{opacity:1}
+.st-arr{position:absolute;top:30px;z-index:3;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--maroon);font-size:22px;line-height:1;padding:0 0 2px;box-shadow:0 6px 16px -6px rgba(94,11,22,.35);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s}
+.st-arr-l{left:6px}.st-arr-r{right:6px}
+.st-rings-wrap.more-l .st-arr-l,.st-rings-wrap.more-r .st-arr-r{opacity:1;pointer-events:auto}
+.st-rings{padding-right:30px}
+@media (hover:none){ .st-arr{width:32px;height:32px;font-size:20px;top:26px} }

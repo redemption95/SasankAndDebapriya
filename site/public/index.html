@@ -456,11 +456,14 @@
 <!-- OUR STORY: ten years (content in /story/story.json) -->
 <section id="moments" class="story-sec">
   <div class="wrap">
-    <div class="story-head rv"><div class="eyebrow eb-c">Our story</div><h2 class="h2">Ten years, one story, <em>different chapters</em></h2>
+    <div class="story-head rv"><div class="eyebrow eb-c">Our story</div><h2 class="h2">Ten years, one story, <em>ten chapters</em></h2>
       <p class="sub">How we met, how we grew up, the hard times and the love. Tap a chapter and watch it like a story, react to the moments and guess along the way.</p></div>
     <div class="story" id="story">
       <div class="st-stories">
-        <div class="st-rings" id="stRings" aria-label="Watch a chapter"></div>
+        <div class="st-rings-head"><span id="stCount">Ten chapters</span><span class="st-swipe-hint" id="stSwipe">Swipe for more <i>›</i></span></div>
+        <div class="st-rings-wrap" id="stWrap">
+          <div class="st-rings" id="stRings" aria-label="Watch a chapter"></div>
+        </div>
         <button type="button" class="st-watch" id="stWatch">▶&nbsp; Watch our story unfold</button>
         <p class="st-hint">The Instagram way: tap the edges for next or back, tap or hold the middle to see the whole photo, swipe for the next chapter.</p>
       </div>
@@ -670,17 +673,17 @@
           <div class="pc-acts"><a class="pc-wa" data-note="hello" href="https://wa.me/917008597550" target="_blank" rel="noopener" aria-label="WhatsApp Debapriya"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a><a class="pc-call" href="tel:+917008597550" aria-label="Call Debapriya"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>Call</a></div>
         </article>
         <article class="pcard rv">
-          <div class="pic" data-ph="C" aria-hidden="true"><!-- <img src="/img/people/chandrasekhar.webp" alt="" width="240" height="240" loading="lazy" decoding="async"> --></div>
+          <div class="pic" data-ph="C" aria-hidden="true"><img src="/img/people/chandrasekhar.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
           <small>Bride’s father</small><h3>Chandra Shekhar</h3><em aria-hidden="true"></em>
           <div class="pc-acts"><a class="pc-wa" data-note="hello" href="https://wa.me/919238067995" target="_blank" rel="noopener" aria-label="WhatsApp Chandra Shekhar"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a><a class="pc-call" href="tel:+919238067995" aria-label="Call Chandra Shekhar"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>Call</a></div>
         </article>
         <article class="pcard rv">
-          <div class="pic" data-ph="S" aria-hidden="true"><!-- <img src="/img/people/sanghamitra.webp" alt="" width="240" height="240" loading="lazy" decoding="async"> --></div>
+          <div class="pic" data-ph="S" aria-hidden="true"><img src="/img/people/sanghamitra.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
           <small>Bride’s mother</small><h3>Sanghamitra</h3><em aria-hidden="true"></em>
           <div class="pc-acts"><a class="pc-wa" data-note="hello" href="https://wa.me/919776636410" target="_blank" rel="noopener" aria-label="WhatsApp Sanghamitra"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a><a class="pc-call" href="tel:+919776636410" aria-label="Call Sanghamitra"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>Call</a></div>
         </article>
         <article class="pcard rv">
-          <div class="pic" data-ph="L" aria-hidden="true"><!-- <img src="/img/people/lopamudra.webp" alt="" width="240" height="240" loading="lazy" decoding="async"> --></div>
+          <div class="pic" data-ph="L" aria-hidden="true"><img src="/img/people/lopamudra.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></div>
           <small>Bride’s sister</small><h3>Lopamudra</h3><em>“Zypsy”</em>
           <div class="pc-acts"><span class="pc-wa is-off" role="button" aria-disabled="true" aria-label="WhatsApp Lopamudra (not available)"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/></svg>WhatsApp</span><span class="pc-call is-off" role="button" aria-disabled="true" aria-label="Call Lopamudra (not available)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>Call</span></div>
         </article>
