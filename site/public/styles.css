@@ -1227,12 +1227,12 @@ a.mode:active{transform:scale(.98)}
 .tug-bar em{position:absolute;top:50%;left:calc(var(--share) * 100%);transform:translate(-50%,-50%);font-style:normal;font-size:22px;transition:left .8s cubic-bezier(.4,0,.2,1);filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
 .tug-sub{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute)}
 .lb-top{list-style:none;display:grid;gap:6px}
-.lb-top li{display:grid;grid-template-columns:30px 1fr auto auto;align-items:center;gap:8px;padding:9px 12px;border-radius:14px;background:var(--ivory);border:1px solid var(--line)}
+.lb-top li{display:grid;grid-template-columns:30px minmax(0,1fr) 74px 44px;align-items:center;gap:8px;padding:9px 12px;border-radius:14px;background:var(--ivory);border:1px solid var(--line)}
 .lb-top .rk{font-weight:800;text-align:center;color:var(--mute)}
 .lb-top b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lb-top em{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:999px}
+.lb-top em{justify-self:center;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:999px}
 .lb-top li.bride em{background:#fdeceb;color:var(--red)}.lb-top li.groom em{background:#fdf3e0;color:#a87212}
-.lb-top .sc{font-family:var(--serif);font-size:18px;color:var(--maroon);font-variant-numeric:tabular-nums}
+.lb-top .sc{text-align:right;font-family:var(--serif);font-size:18px;color:var(--maroon);font-variant-numeric:tabular-nums}
 .lb-top li.empty{display:block;text-align:center;color:var(--mute);font-style:italic}
 @media (min-width:900px){ .tvt{grid-template-columns:1.25fr 1fr;align-items:start} .gp,.board{padding:28px} }
 .team i{top:10px;bottom:auto;right:10px;font-size:24px}.team b{padding-right:4px}
@@ -2022,7 +2022,9 @@ body.sp-cubing::before{content:"";position:fixed;inset:0;background:#000;z-index
 .boat.open .tag span{display:block}
 /* leaderboard: top 5, then "Show all" */
 .lb-top li.lb-more{display:none}
-.lb-top.all li.lb-more{display:flex}
+.lb-top.all li.lb-more{display:grid}
+/* more than 10 players: the open list scrolls inside itself, about 10 rows tall */
+.lb-top.all.long{max-height:515px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;scrollbar-width:thin}
 .lb-all{display:block;margin:10px auto 0;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--maroon);font:700 13.5px var(--sans);cursor:pointer}
 .lb-all[hidden]{display:none}
 .wc-open{position:relative}.wc-tap{left:82%;top:78%;font-size:30px}

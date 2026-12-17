@@ -533,6 +533,17 @@ function paintLanes() {
   laneBox.innerHTML = laneY.map((y, i) => `<div class="lane-water l${i}" style="top:${y - 14}px"></div>`).join('');
   lanes.forEach((L, i) => L.forEach(bt => { bt.el.style.top = laneY[i] + 'px'; bt.w = bt.el.offsetWidth; }));
 }
+// wishes waiting for a boat: only MAX_BOATS sail at once, so they take turns. A boat that sails off
+// one edge comes back carrying the next waiting wish, and its own wish joins the end of the queue.
+const waiting = [];
+const markLong = el => requestAnimationFrame(() => { const sp = el.querySelector('.tag span'); el.classList.toggle('long', !!sp && sp.scrollHeight > sp.clientHeight + 2); });
+function nextWish(b) {
+  if (!waiting.length || b.held) return;
+  waiting.push(b.wish); b.wish = waiting.shift();
+  b.el.querySelector('.tag').innerHTML = `<b>${esc(b.wish.name)}</b><span>${esc(b.wish.text)}</span>`;
+  b.el.classList.remove('new', 'long', 'open'); b.open = false;
+  b.w = b.el.offsetWidth; markLong(b.el);
+}
 function makeBoat(w, isNew) {
   const el = document.createElement('div'); el.className = 'boat' + (isNew ? ' new' : '');
   el.innerHTML = `<div class="boat-in"><div class="tag"><b>${esc(w.name)}</b><span>${esc(w.text)}</span></div><i class="mast"></i>${BOAT}</div>`;
@@ -542,9 +553,9 @@ function makeBoat(w, isNew) {
   el.style.top = laneY[li] + 'px'; el.style.zIndex = 2 + li;
   el.classList.add('ln' + li);
   sea.appendChild(el);
-  const bt = { el, w: el.offsetWidth, x: 0, lane: li };
+  const bt = { el, w: el.offsetWidth, x: 0, lane: li, wish: w };
   // long wishes are cut to a few lines: mark them so a "more" hint shows
-  requestAnimationFrame(() => { const sp = el.querySelector('.tag span'); if (sp && sp.scrollHeight > sp.clientHeight + 2) el.classList.add('long'); });
+  markLong(el);
   const L = lanes[li];
   if (isNew) bt.x = Math.min(seaW * .5 - bt.w / 2, (L.length ? Math.min(...L.map(b => b.x)) : seaW) - bt.w - GAP);
   else bt.x = L.length ? Math.min(...L.map(b => b.x)) - bt.w - GAP : seaW * (.08 + li * .22);
@@ -552,7 +563,7 @@ function makeBoat(w, isNew) {
   el.querySelector('.boat-in').style.animationDelay = (-(L.length * 1.3 + li)) + 's';
   el.style.transform = `translate3d(${bt.x}px,-100%,0)`;
   // keep the sea from filling up: drop the oldest boat
-  const all = lanes.flat(); if (all.length > MAX_BOATS) { const old = all.find(b => b !== bt); old.el.remove(); lanes[old.lane].splice(lanes[old.lane].indexOf(old), 1); }
+  const all = lanes.flat(); if (all.length > MAX_BOATS) { const old = all.find(b => b !== bt); old.el.remove(); lanes[old.lane].splice(lanes[old.lane].indexOf(old), 1); if (old.wish !== WELCOME) waiting.unshift(old.wish); }
 }
 // on first load, spread each lane across the screen so the sea looks full straight away
 function spread() {
@@ -570,7 +581,7 @@ function wrapBack(L) {
     if (left === right || left.x + left.w > -40) return;
     const room = right.x + right.w + GAP; if (room > seaW + 20) return;
     if (left.open) { left.open = false; left.el.classList.remove('open'); }
-    left.x = Math.max(room, seaW + 20);
+    nextWish(left); left.x = Math.max(room, seaW + 20);
   }
 }
 function seaTick(t) {
@@ -581,7 +592,7 @@ function seaTick(t) {
     for (const b of L) {
       b.x += (SPEED[i] + seaBoost) * dt;
       if (b.x > seaW + 30 && b.open) { b.open = false; b.el.classList.remove('open'); } // closes as it sails off
-      if (b.x > seaW + 30) { const minX = Math.min(...L.map(o => o.x)); b.x = Math.min(-b.w - 10, minX - b.w - GAP); }
+      if (b.x > seaW + 30) { nextWish(b); const minX = Math.min(...L.map(o => o.x)); b.x = Math.min(-b.w - 10, minX - b.w - GAP); }
       b.el.style.transform = `translate3d(${b.x.toFixed(1)}px,-100%,0)`;
     }
     if (SPEED[i] + seaBoost < 0) wrapBack(L);
@@ -644,6 +655,7 @@ async function loadWishes() {
   try { list = (await api('/api/wishes')).wishes || []; } catch { /* offline: show the welcome boat only */ }
   if (!list.length) { makeBoat(WELCOME); spread(); wall.style.display = 'none'; return; }
   list.slice(0, MAX_BOATS).reverse().forEach(w => makeBoat(w));
+  waiting.push(...list.slice(MAX_BOATS));   // the older wishes wait their turn
   spread();
   list.forEach(w => makeNote(w));
 }
@@ -762,7 +774,8 @@ const HOTEL = 'Hotel Golden Palace Rivera, Marine Drive Road, Puri, Odisha', RCC
     { const btn = $('#lbAll'), list = $('#lbTop'), extra = Math.max(0, d.top.length - 5);
       btn.hidden = !extra;
       const paint = () => { btn.textContent = list.classList.contains('all') ? 'Show top 5' : `Show all (${d.top.length})`; };
-      btn.onclick = () => { list.classList.toggle('all'); paint(); }; paint(); }
+      list.classList.toggle('long', d.top.length > 10);
+      btn.onclick = () => { list.classList.toggle('all'); list.scrollTop = 0; paint(); }; paint(); }
   }
   loadBoard();
   const boardIO = new IntersectionObserver(es => { if (es[0].isIntersecting) loadBoard(); });
